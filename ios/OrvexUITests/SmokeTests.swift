@@ -270,4 +270,19 @@ final class SmokeTests: XCTestCase {
         a.tabBars.buttons["الرئيسية"].tap(); a.swipeDown(velocity: .slow)
         check(a.textFields["username"].waitForExistence(timeout: 40), "revoked session returns to login"); sleep(1); shot(a, "64-mod-revoked")
     }
+
+    /// انقطاع الخادم لا يُخرج المستخدم: تظهر آخر بيانات محفوظة ثم يتحدّث التطبيق وحده
+    func test8_Offline() throws {
+        var a = app(); a.launch(); XCTAssertTrue(ready(a)); sleep(4); a.terminate()
+        let d = DispatchSemaphore(value: 0)
+        URLSession.shared.dataTask(with: URL(string: api + "/__down?s=45")!) { _, _, _ in d.signal() }.resume(); _ = d.wait(timeout: .now() + 10)
+        a = app(); a.launch()
+        check(a.tabBars.firstMatch.waitForExistence(timeout: 15), "opens without the server")
+        check(!a.textFields["username"].exists, "not signed out by an outage")
+        let note = a.descendants(matching: .any)["staleNote"].firstMatch
+        check(note.waitForExistence(timeout: 20), "outage note"); shot(a, "70-offline")
+        sleep(35)
+        for _ in 0..<8 { if !note.exists { break }; sleep(6) }
+        check(!note.exists && a.tabBars.firstMatch.exists, "recovers by itself"); shot(a, "71-online")
+    }
 }

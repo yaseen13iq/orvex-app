@@ -17,6 +17,8 @@ final class Session: ObservableObject {
     @Published var alert: JSON? = nil
     /// سبب الخروج من الحساب، يظهر في شاشة الدخول
     @Published var signedOut: String? = nil
+    /// لا يصل التطبيق إلى الخادم الآن، والمعروض آخر بيانات محفوظة
+    @Published var stale = false
     private var pingTask: Task<Void, Never>?
     private let net = NWPathMonitor()
     private var lastAlertId: Int = UserDefaults.standard.integer(forKey: "orvex.lastAlert")
@@ -74,7 +76,10 @@ final class Session: ObservableObject {
         // عند عودة الإنترنت يكمل التطبيق وحده
         net.pathUpdateHandler = { [weak self] p in
             guard p.status == .satisfied else { return }
-            Task { @MainActor in if let s = self, case .offline = s.phase { s.phase = .loading; await s.start() } }
+            Task { @MainActor in
+                guard let s = self else { return }
+                if case .offline = s.phase { s.phase = .loading; await s.start() } else if s.stale { await s.refreshStatus() }
+            }
         }
         net.start(queue: DispatchQueue(label: "orvex.net"))
     }
@@ -137,7 +142,7 @@ final class Session: ObservableObject {
         } catch let e as APIError {
             if e.status == 401 { if e.data["auth"].isTrue { signOutLocal(); signedOut = e.message } else { phase = .offline(e.message) } }
             else if e.status == 423 { phase = .killed(e.message) }
-            else if phase == .ready { startPing() } // نعرض آخر بيانات محفوظة، والتحديث يكمل عند عودة الاتصال
+            else if phase == .ready { stale = true; startPing() } // نعرض آخر بيانات محفوظة، والتحديث يكمل عند عودة الاتصال
             else { phase = .offline(e.message) }
         } catch is CancellationError {} catch { if phase != .ready { phase = .offline(error.localizedDescription) } }
     }
@@ -188,7 +193,11 @@ final class Session: ObservableObject {
         }
     }
     func refreshStatus() async {
-        if let s = try? await API.shared.get("/status") { status = s; unread = s["unread"].int ?? unread }
+        do {
+            let s = try await API.shared.get("/status")
+            status = s; unread = s["unread"].int ?? unread
+            if stale { stale = false; await ConfigStore.shared.load(force: true); await refreshBoot() }
+        } catch let e as APIError { if e.status == 0, !stale { stale = true } } catch {}
     }
 }
 

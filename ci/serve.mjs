@@ -4,6 +4,9 @@ import { makeEnv, makeCtx, makeClient } from './harness.mjs';
 import { seed } from './seed.mjs';
 const W = (await import('./worker.mjs')).default;
 const port = Number(process.argv[2] || 8787);
+// التطبيق يلغي طلبات المعاينة القديمة، فلا يتوقف الخادم بسبب طلب مقطوع
+process.on('unhandledRejection', (e) => console.log('ERR unhandled', e && e.message));
+process.on('uncaughtException', (e) => console.log('ERR uncaught', e && e.message));
 const env = makeEnv();
 await seed(W, env);
 
@@ -42,8 +45,12 @@ console.log('seeded');
 // يبقي المتصفحين التجريبيين «أونلاين»
 setInterval(() => { try { env.DB._db.prepare('UPDATE presence SET at = ?').run(Date.now() - 5000); } catch (e) {} }, 15000);
 
+let downUntil = 0;
 http.createServer(async (q, s) => {
-  const chunks = []; for await (const c of q) chunks.push(c);
+  // يحاكي انقطاع الخادم لعدد من الثواني
+  if (q.url.startsWith('/__down')) { downUntil = Date.now() + Number(q.url.split('=')[1] || 20) * 1000; s.end('ok'); return; }
+  if (Date.now() < downUntil) return s.destroy();
+  const chunks = []; try { for await (const c of q) chunks.push(c); } catch (e) { return s.destroy(); }
   const body = chunks.length ? Buffer.concat(chunks) : undefined;
   const headers = new Headers(); for (const [k, v] of Object.entries(q.headers)) headers.set(k, Array.isArray(v) ? v.join(', ') : v);
   headers.set('cf-connecting-ip', '5.5.5.5');

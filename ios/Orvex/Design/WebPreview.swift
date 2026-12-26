@@ -93,7 +93,10 @@ struct WebBox: UIViewRepresentable {
             if parent.scroll, y.y > 0 { front.scrollView.setContentOffset(y, animated: false) }
             front.superview?.bringSubviewToFront(front)
             let old = back
-            UIView.animate(withDuration: 0.22, animations: { self.front.alpha = 1 }, completion: { _ in old?.alpha = 0 })
+            UIView.animate(withDuration: 0.22, animations: { self.front.alpha = 1 }, completion: { [weak self] _ in
+                // قد تصل نسخة أحدث أثناء التبديل وتصبح هي الأمامية، فلا تُخفى
+                if let old, old !== self?.front { old.alpha = 0 }
+            })
             for d in [0.0, 0.5, 1.4] { DispatchQueue.main.asyncAfter(deadline: .now() + d) { [weak self] in self?.fit() } }
         }
         private func fit() {

@@ -10,6 +10,7 @@ struct HomeView: View {
     var s: JSON { session.status }
     var body: some View {
         Page(title: "الرئيسية", intro: "مرحبًا \(session.firstName)", id: "home") {
+            if session.stale { Note(text: "لا يوجد اتصال بالخادم. المعروض آخر بيانات محفوظة، وتتحدّث وحدها عند عودة الاتصال.", tone: "warn", icon: "wifi.exclamationmark").padding(.bottom, 12).accessibilityIdentifier("staleNote") }
             if session.shows("home.status") { hero }
             if session.shows("home.alerts"), !s["problems"].arr.isEmpty {
                 VStack(spacing: 8) {
