@@ -142,7 +142,8 @@ final class SmokeTests: XCTestCase {
             log(bad(a) ? "FAIL screen \(r)" : "ok \(r)")
             let n = String(format: "2%02d-%@", i, r.replacingOccurrences(of: ":", with: "-"))
             shot(a, n)
-            if r != "preview" { for (j, x) in (deep.contains(r) ? ["b", "c", "d", "e", "f"] : ["b"]).enumerated() { a.swipeUp(); sleep(1); shot(a, n + "-" + x); _ = j } }
+            let more: [String] = r == "preview" ? [] : deep.contains(r) ? ["b", "c", "d", "e", "f"] : ["b"]
+            for x in more { a.swipeUp(); sleep(1); shot(a, n + "-" + x) }
             a.terminate()
         }
     }

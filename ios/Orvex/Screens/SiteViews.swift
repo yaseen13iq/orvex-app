@@ -56,7 +56,10 @@ struct HomeSectionsView: View {
         let f = it["flag"].str
         if !f.isEmpty { return store.flag(f.split(separator: ".").map { .key(String($0)) }, true) }
         let p: [Seg] = [.key("layout"), .key("hide"), .key(it["k"].str)]
-        return Binding(get: { !store.v(p).isTrue }, set: { store.set(p, $0 ? nil : true) })
+        return Binding(get: { !store.v(p).isTrue }, set: { show in
+            // الخادم لا يقبل حذف المفتاح، فيُكتب «غير مخفي» إذا كان محفوظًا
+            if !show { store.set(p, true) } else if store.cfg.at(p).isNull { store.set(p, nil) } else { store.set(p, false) }
+        })
     }
 }
 
@@ -201,7 +204,7 @@ struct UIWordRow: View {
                 if hidden { Pill(text: "مخفية", tone: "warn") }
                 Menu {
                     if !ov.isNull { Button { store.set(op, nil) } label: { Label("استعادة النص الأصلي", systemImage: "arrow.uturn.backward") } }
-                    Button { store.set([.key("texts"), .key("hide"), .key("ui." + key)], hidden ? nil : .bool(true)) } label: {
+                    Button { let hp: [Seg] = [.key("texts"), .key("hide"), .key("ui." + key)]; if hidden { store.set(hp, nil) } else { store.set(hp, true) } } label: {
                         Label(hidden ? "إظهار العبارة" : "إخفاء العبارة", systemImage: hidden ? "eye" : "eye.slash")
                     }
                 } label: { Image(systemName: "ellipsis.circle").font(.system(size: 18)).foregroundStyle(C.mute).frame(width: 32, height: 28) }

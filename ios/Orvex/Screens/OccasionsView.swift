@@ -161,7 +161,7 @@ struct OccasionEditView: View {
     func num(_ p: Any...) -> Binding<Double> { let s = seg(p); return Binding(get: { Occ.v(id, s).double ?? 0 }, set: { put(s, .number($0)) }) }
     func words(_ p: Any...) -> Binding<String> {
         let s = seg(p) + [.key(lang)]
-        return Binding(get: { Occ.raw(id).at(s).str }, set: { put(s, $0.isEmpty ? nil : .string($0)) })
+        return Binding(get: { Occ.raw(id).at(s).str }, set: { t in if t.isEmpty { put(s, nil) } else { put(s, .string(t)) } })
     }
     func hint(_ p: Any...) -> String {
         let s = seg(p), o = Occ.preset(id).at(s)[lang].str
