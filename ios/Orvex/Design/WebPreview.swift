@@ -37,17 +37,21 @@ struct WebBox: UIViewRepresentable {
     var measure = ""
     var zoom: CGFloat = 1
     var scroll = false
+    /// ارتفاع الصفحة الكامل عندما يُعرض جزؤها الأعلى فقط (الباقي يُقصّ داخل الصندوق ولا يغطي ما تحته)
+    var full: CGFloat? = nil
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
     func makeUIView(context: Context) -> UIView {
         let box = UIView()
         box.clipsToBounds = true
+        box.isUserInteractionEnabled = scroll
         context.coordinator.attach(to: box)
         return box
     }
     func updateUIView(_ v: UIView, context: Context) {
         context.coordinator.parent = self
         context.coordinator.show(html)
+        context.coordinator.resize()
     }
 
     @MainActor
@@ -55,6 +59,7 @@ struct WebBox: UIViewRepresentable {
         var parent: WebBox
         private var front: WKWebView!, back: WKWebView!
         private var current = "", pending: WKNavigation?
+        private var heights: [NSLayoutConstraint] = [], bottoms: [NSLayoutConstraint] = []
         init(_ p: WebBox) { parent = p }
 
         private func make() -> WKWebView {
@@ -78,8 +83,15 @@ struct WebBox: UIViewRepresentable {
             for w in [back!, front!] {
                 w.translatesAutoresizingMaskIntoConstraints = false
                 box.addSubview(w)
-                NSLayoutConstraint.activate([w.topAnchor.constraint(equalTo: box.topAnchor), w.bottomAnchor.constraint(equalTo: box.bottomAnchor), w.leadingAnchor.constraint(equalTo: box.leadingAnchor), w.trailingAnchor.constraint(equalTo: box.trailingAnchor)])
+                NSLayoutConstraint.activate([w.topAnchor.constraint(equalTo: box.topAnchor), w.leadingAnchor.constraint(equalTo: box.leadingAnchor), w.trailingAnchor.constraint(equalTo: box.trailingAnchor)])
+                heights.append(w.heightAnchor.constraint(equalToConstant: 260)); bottoms.append(w.bottomAnchor.constraint(equalTo: box.bottomAnchor))
             }
+            resize()
+        }
+        func resize() {
+            if let f = parent.full {
+                NSLayoutConstraint.deactivate(bottoms); for h in heights { h.constant = f }; NSLayoutConstraint.activate(heights)
+            } else { NSLayoutConstraint.deactivate(heights); NSLayoutConstraint.activate(bottoms) }
         }
         func show(_ html: String) {
             guard !html.isEmpty, html != current else { return }
@@ -156,8 +168,8 @@ struct SitePreview: View {
         VStack(spacing: 10) {
             PreviewControls()
             ZStack {
-                WebBox(html: m.html, height: $h, measure: measure)
-                    .frame(height: h).frame(height: tall && !open ? limit : h, alignment: .top).clipped()
+                WebBox(html: m.html, height: $h, measure: measure, full: h)
+                    .frame(height: tall && !open ? limit : h).allowsHitTesting(false)
                 if let e = m.error, m.html.isEmpty { Text(e).font(.ox(13)).foregroundStyle(C.mute).padding(20) }
             }
             .background(theme == "dark" ? Color(hex: 0x0D0E12) : Color(hex: 0xF5F3EE))

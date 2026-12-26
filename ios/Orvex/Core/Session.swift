@@ -176,7 +176,9 @@ final class Session: ObservableObject {
         pingTask = Task { [weak self] in
             while !Task.isCancelled {
                 await self?.ping()
-                try? await Task.sleep(nanoseconds: 25_000_000_000)
+                // حالة الموقع تتحدّث في الرئيسية، وعند الانقطاع تُعاد المحاولة أسرع
+                if let s = self, s.phase == .ready, s.stale || s.page == "home" { await s.refreshStatus() }
+                try? await Task.sleep(nanoseconds: self?.stale == true ? 8_000_000_000 : 25_000_000_000)
             }
         }
     }

@@ -5,7 +5,6 @@ struct HomeView: View {
     @EnvironmentObject var session: Session
     @ObservedObject var store = ConfigStore.shared
     @State private var ask = ""
-    let timer = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
 
     var s: JSON { session.status }
     var body: some View {
@@ -29,7 +28,6 @@ struct HomeView: View {
         }
         .refreshable { await session.refreshBoot(); await session.refreshStatus(); await store.load(force: true) }
         .task { await store.load(); await session.refreshStatus() }
-        .onReceive(timer) { _ in Task { await session.refreshStatus() } }
         .confirmationDialog(ask == "open" ? "فتح الاشتراكات الآن؟" : "إغلاق الاشتراكات الآن؟", isPresented: Binding(get: { !ask.isEmpty }, set: { if !$0 { ask = "" } }), titleVisibility: .visible) {
             if ask == "open" { Button("فتح الآن") { Task { _ = await GateOps.open() } } } else { Button("إغلاق الآن", role: .destructive) { Task { _ = await GateOps.close() } } }
         } message: { Text("يتغيّر الموقع للزوار فورًا.") }
