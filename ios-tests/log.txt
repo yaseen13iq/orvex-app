@@ -1,5 +1,95 @@
-/Users/runner/work/orvex-app/orvex-app/ios/OrvexUITests/SmokeTests.swift:145:102: error: pattern cannot match values of type '(offset: Int, element: String)'
-Testing failed:
-	Testing cancelled because the build failed.
-** TEST FAILED **
-The following build commands failed:
+Test Case '-[OrvexUITests.SmokeTests test1_LoginAndUpdate]' started.
+OrvexReport: login joe
+OrvexReport: ok update card
+OrvexReport: ok later closes the card
+OrvexReport: ok stays signed in
+OrvexReport: ok update card stays hidden
+OrvexReport: ok manual update check
+OrvexReport: ok update downloaded inside the app
+Test Case '-[OrvexUITests.SmokeTests test1_LoginAndUpdate]' passed (129.006 seconds).
+Test Case '-[OrvexUITests.SmokeTests test2_Tabs]' started.
+OrvexReport: ok tab order from the right: الرئيسية | الإدارة | الإحصاءات | الحساب
+OrvexReport: ok no recent edits on home
+Test Case '-[OrvexUITests.SmokeTests test2_Tabs]' passed (78.221 seconds).
+Test Case '-[OrvexUITests.SmokeTests test3_Screens]' started.
+OrvexReport: ok gate
+OrvexReport: ok offers
+OrvexReport: ok occasions
+OrvexReport: ok occ:christmas
+OrvexReport: ok preview
+OrvexReport: ok plans
+OrvexReport: ok pricing
+OrvexReport: ok form:vip
+OrvexReport: ok form:gate-extra
+OrvexReport: ok sections
+OrvexReport: ok langs
+OrvexReport: ok form:intro
+OrvexReport: ok list:counters
+OrvexReport: ok form:goals
+OrvexReport: ok form:gym
+OrvexReport: ok form:train
+OrvexReport: ok faq
+OrvexReport: ok pages
+OrvexReport: ok form:page-about
+OrvexReport: ok links
+OrvexReport: ok texts
+OrvexReport: ok look
+OrvexReport: ok mood
+OrvexReport: ok seo
+OrvexReport: ok mode
+OrvexReport: ok form:maintenance
+OrvexReport: ok geo
+OrvexReport: ok live
+OrvexReport: ok speed
+OrvexReport: ok waitlist
+OrvexReport: ok cast
+OrvexReport: ok casts
+OrvexReport: ok bot
+OrvexReport: ok users
+OrvexReport: ok mods
+OrvexReport: ok history
+OrvexReport: ok log
+OrvexReport: ok files
+OrvexReport: ok app-updates
+OrvexReport: ok app-control
+OrvexReport: ok system
+OrvexReport: ok inbox
+OrvexReport: ok notify-send
+OrvexReport: ok display
+OrvexReport: ok security
+OrvexReport: ok about
+Test Case '-[OrvexUITests.SmokeTests test3_Screens]' passed (931.713 seconds).
+Test Case '-[OrvexUITests.SmokeTests test4_EditAndSave]' started.
+OrvexReport: ok saved: manual gate
+OrvexReport: ok saved: auto gate
+OrvexReport: ok quick button says فتح الآن
+OrvexReport: ok quick button says إغلاق الآن
+OrvexReport: FAIL offer kind
+OrvexReport: FAIL free months
+OrvexReport: ok saved: offer
+OrvexReport: ok occasion running
+OrvexReport: ok occasion stopped
+OrvexReport: ok section switch
+OrvexReport: ok saved: hide section
+OrvexReport: ok saved: show section
+Test Case '-[OrvexUITests.SmokeTests test4_EditAndSave]' passed (320.181 seconds).
+Test Case '-[OrvexUITests.SmokeTests test5_Dark]' started.
+Test Case '-[OrvexUITests.SmokeTests test5_Dark]' passed (94.688 seconds).
+Test Case '-[OrvexUITests.SmokeTests test6_TeamAndVisibility]' started.
+OrvexReport: ok visibility switch
+OrvexReport: ok saved: visibility
+Test Case '-[OrvexUITests.SmokeTests test6_TeamAndVisibility]' passed (62.379 seconds).
+Test Case '-[OrvexUITests.SmokeTests test7_Moderator]' started.
+OrvexReport: ok signed out
+OrvexReport: login sara
+OrvexReport: FAIL moderator update card
+OrvexReport: ok moderator signed in
+OrvexReport: ok admin tab hidden when empty
+OrvexReport: ok quick button hidden by owner
+OrvexReport: ok gate still reachable
+OrvexReport: ok moderator stays signed in
+OrvexReport: login sara
+OrvexReport: ok same phone signs in again (limit 1 device)
+OrvexReport: ok revoked session returns to login
+Test Case '-[OrvexUITests.SmokeTests test7_Moderator]' passed (111.409 seconds).
+** TEST SUCCEEDED **
