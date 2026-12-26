@@ -1,0 +1,5 @@
+/Users/runner/work/orvex-app/orvex-app/ios/OrvexUITests/SmokeTests.swift:145:102: error: pattern cannot match values of type '(offset: Int, element: String)'
+Testing failed:
+	Testing cancelled because the build failed.
+** TEST FAILED **
+The following build commands failed:
