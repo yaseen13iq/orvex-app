@@ -6,11 +6,11 @@ OrvexReport: ok stays signed in
 OrvexReport: ok update card stays hidden
 OrvexReport: ok manual update check
 OrvexReport: ok update downloaded inside the app
-Test Case '-[OrvexUITests.SmokeTests test1_LoginAndUpdate]' passed (143.527 seconds).
+Test Case '-[OrvexUITests.SmokeTests test1_LoginAndUpdate]' passed (158.547 seconds).
 Test Case '-[OrvexUITests.SmokeTests test2_Tabs]' started.
 OrvexReport: ok tab order from the right: الرئيسية | الإدارة | الإحصاءات | الحساب
 OrvexReport: ok no recent edits on home
-Test Case '-[OrvexUITests.SmokeTests test2_Tabs]' passed (73.895 seconds).
+Test Case '-[OrvexUITests.SmokeTests test2_Tabs]' passed (96.565 seconds).
 Test Case '-[OrvexUITests.SmokeTests test3_Screens]' started.
 OrvexReport: ok gate
 OrvexReport: ok offers
@@ -58,54 +58,45 @@ OrvexReport: ok notify-send
 OrvexReport: ok display
 OrvexReport: ok security
 OrvexReport: ok about
-Test Case '-[OrvexUITests.SmokeTests test3_Screens]' passed (868.522 seconds).
+Test Case '-[OrvexUITests.SmokeTests test3_Screens]' passed (862.186 seconds).
 Test Case '-[OrvexUITests.SmokeTests test4_EditAndSave]' started.
-OrvexReport: FAIL gate mode
-OrvexReport: FAIL state option
-OrvexReport: FAIL no save bar: manual gate
-OrvexReport: FAIL back to auto
+OrvexReport: ok saved: manual gate
+OrvexReport: ok saved: auto gate
 OrvexReport: ok quick button says فتح الآن
-OrvexReport: FAIL quick button says إغلاق الآن
-OrvexReport: FAIL confirm إغلاق الآن
-OrvexReport: FAIL offer plan tab
+OrvexReport: ok quick button says إغلاق الآن
 OrvexReport: FAIL offer kind
 OrvexReport: FAIL free months
-OrvexReport: FAIL offer style
-OrvexReport: FAIL no save bar: offer
-OrvexReport: FAIL occasion row
-OrvexReport: FAIL section switch
-Test Case '-[OrvexUITests.SmokeTests test4_EditAndSave]' passed (1177.924 seconds).
+OrvexReport: ok saved: offer
+OrvexReport: ok occasion running
+OrvexReport: ok occasion stopped
+OrvexReport: ok section switch
+OrvexReport: ok saved: hide section
+OrvexReport: ok saved: show section
+Test Case '-[OrvexUITests.SmokeTests test4_EditAndSave]' passed (612.384 seconds).
 Test Case '-[OrvexUITests.SmokeTests test5_Dark]' started.
-Test Case '-[OrvexUITests.SmokeTests test5_Dark]' passed (85.943 seconds).
+Test Case '-[OrvexUITests.SmokeTests test5_Dark]' passed (86.141 seconds).
 Test Case '-[OrvexUITests.SmokeTests test6_TeamAndVisibility]' started.
-OrvexReport: FAIL add user
-OrvexReport: FAIL visibility switch
-OrvexReport: FAIL give chip
-Test Case '-[OrvexUITests.SmokeTests test6_TeamAndVisibility]' passed (440.333 seconds).
+OrvexReport: ok visibility switch
+OrvexReport: ok saved: visibility
+Test Case '-[OrvexUITests.SmokeTests test6_TeamAndVisibility]' passed (66.974 seconds).
 Test Case '-[OrvexUITests.SmokeTests test7_Moderator]' started.
-OrvexReport: FAIL sign out row
-OrvexReport: FAIL signed out
-OrvexReport: FAIL no login screen
-OrvexReport: FAIL moderator update card
+OrvexReport: ok signed out
+OrvexReport: login sara
+OrvexReport: ok moderator sees update card
 OrvexReport: ok moderator signed in
-OrvexReport: FAIL admin tab hidden when empty
-OrvexReport: FAIL quick button hidden by owner
+OrvexReport: ok admin tab hidden when empty
+OrvexReport: ok quick button hidden by owner
 OrvexReport: ok gate still reachable
 OrvexReport: ok moderator stays signed in
 OrvexReport: login sara
-OrvexReport: FAIL same phone signs in again (limit 1 device)
-2026-12-26 03:02:16.849833+0000 OrvexUITests-Runner[10692:284047] [connection] nw_endpoint_flow_failed_with_error [C1 127.0.0.1:8787 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
-2026-12-26 03:02:16.850228+0000 OrvexUITests-Runner[10692:284047] [Default] Connection 1: failed to connect 1:61, reason -1
-2026-12-26 03:02:16.852939+0000 OrvexUITests-Runner[10692:284047] [Default] Task <9BDB5EAD-66BD-4746-BB7D-8D6DE3F575ED>.<1> HTTP load failed, 0/0 bytes (error code: -1004 [1:61])
-2026-12-26 03:02:16.865557+0000 OrvexUITests-Runner[10692:245672] [connection] nw_endpoint_flow_failed_with_error [C2 127.0.0.1:8787 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
-2026-12-26 03:02:16.865856+0000 OrvexUITests-Runner[10692:245672] [Default] Connection 2: failed to connect 1:61, reason -1
-2026-12-26 03:02:16.867524+0000 OrvexUITests-Runner[10692:245672] [Default] Task <DFD09F86-581A-4D91-BCEB-8B853CCCC402>.<2> HTTP load failed, 0/0 bytes (error code: -1004 [1:61])
-2026-12-26 03:02:16.873007+0000 OrvexUITests-Runner[10692:245672] [connection] nw_endpoint_flow_failed_with_error [C3 127.0.0.1:8787 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
-2026-12-26 03:02:16.874849+0000 OrvexUITests-Runner[10692:245672] [Default] Connection 3: failed to connect 1:61, reason -1
-2026-12-26 03:02:16.881423+0000 OrvexUITests-Runner[10692:289685] [Default] Task <84D0AF27-302F-4EE3-8190-487722B2EE00>.<3> HTTP load failed, 0/0 bytes (error code: -1004 [1:61])
-<unknown>:0: error: -[OrvexUITests.SmokeTests test7_Moderator] : Failed to tap "الرئيسية" Button: No matches found for Descendants matching type TabBar from input {(
-Test Case '-[OrvexUITests.SmokeTests test7_Moderator]' failed (250.552 seconds).
-Test Suite 'SmokeTests' failed at 2026-12-26 03:02:19.928.
-Test Suite 'OrvexUITests.xctest' failed at 2026-12-26 03:02:19.929.
-Test Suite 'All tests' failed at 2026-12-26 03:02:19.930.
-** TEST FAILED **
+OrvexReport: ok same phone signs in again (limit 1 device)
+OrvexReport: ok revoked session returns to login
+Test Case '-[OrvexUITests.SmokeTests test7_Moderator]' passed (103.256 seconds).
+Test Case '-[OrvexUITests.SmokeTests test8_Offline]' started.
+OrvexReport: login joe
+OrvexReport: ok opens without the server
+OrvexReport: ok not signed out by an outage
+OrvexReport: ok outage note
+OrvexReport: FAIL recovers by itself
+Test Case '-[OrvexUITests.SmokeTests test8_Offline]' passed (111.651 seconds).
+** TEST SUCCEEDED **
