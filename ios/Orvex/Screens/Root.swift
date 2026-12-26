@@ -66,7 +66,7 @@ extension View {
 struct UserRoute: Hashable { var id: String }
 struct VersionRoute: Hashable { var id: Int }
 struct CastRoute: Hashable { var id: String }
-struct OccRoute: Hashable { var id: String }
+struct OccRoute: Hashable, Identifiable { var id: String }
 /// عرض باقة محددة
 struct OfferRoute: Hashable { var id: String }
 
