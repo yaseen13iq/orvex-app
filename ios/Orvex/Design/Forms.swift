@@ -47,7 +47,7 @@ struct LangSwitch: View {
     var body: some View {
         Picker("لغة النصوص", selection: $lang) {
             Text("العربية").tag("ar")
-            Text("کوردی").tag("ku")
+            Text("الكردية").tag("ku")
             Text("English").tag("en")
         }
         .pickerStyle(.segmented)
@@ -105,15 +105,15 @@ struct FieldView: View {
         case .url, .plain:
             TextBlock(title: field.label, help: field.help, placeholder: field.placeholder ?? (isURL ? "https://" : ""), text: store.text(path), ltr: true, multiline: false, keyboard: isURL ? .URL : .default)
         case .plainRTL:
-            TextBlock(title: field.label, help: field.help, placeholder: field.placeholder ?? "", text: store.text(path), multiline: true)
+            TextBlock(title: field.label, help: field.help, placeholder: field.placeholder ?? "", text: store.text(path), multiline: true, ku: path.last?.keyName == "ku")
         case .long, .text:
             let v = store.v(path)
             let i18n = v.isI18n || v.isNull || v.isObject
             TextBlock(title: field.label + (i18n ? FieldView.suffix(lang) : ""), help: field.help, placeholder: i18n && lang != "ar" ? FieldView.hint(v, lang) : field.placeholder ?? "",
-                      text: i18n ? store.text(path, lang: lang) : store.text(path), ltr: i18n && lang == "en", multiline: isLong)
+                      text: i18n ? store.text(path, lang: lang) : store.text(path), ltr: i18n && lang == "en", multiline: isLong, ku: i18n && lang == "ku")
         }
     }
-    static func suffix(_ l: String) -> String { l == "en" ? " (English)" : l == "ku" ? " (کوردی)" : "" }
+    static func suffix(_ l: String) -> String { l == "en" ? " (English)" : l == "ku" ? " (الكردية)" : "" }
     /// ما يظهر للزائر إذا بقيت الخانة فارغة
     @MainActor static func hint(_ v: JSON, _ l: String) -> String {
         let ar = v["ar"].string ?? ""
@@ -134,6 +134,7 @@ struct TextBlock: View {
     var ltr = false
     var multiline = false
     var keyboard: UIKeyboardType = .default
+    var ku = false
     var body: some View {
         VStack(alignment: .leading, spacing: 7) {
             Text(title).font(.ox(13, .medium)).foregroundStyle(C.mute)
@@ -144,7 +145,7 @@ struct TextBlock: View {
                     TextField(placeholder, text: $text)
                 }
             }
-            .font(.ox(15.5))
+            .font(.ox(15.5, lang: ku ? "ku" : ""))
             .keyboardType(keyboard)
             .textInputAutocapitalization(ltr ? .never : .sentences)
             .autocorrectionDisabled(ltr)
@@ -241,7 +242,7 @@ struct DateFieldRow: View {
             }.toggleStyle(SwitchToggleStyle(tint: C.ok))
             if has {
                 DatePicker("", selection: store.date(path), displayedComponents: [.date, .hourAndMinute])
-                    .labelsHidden().environment(\.timeZone, Fmt.baghdad).environment(\.locale, Locale(identifier: "ar_IQ"))
+                    .labelsHidden().environment(\.timeZone, Fmt.baghdad).environment(\.locale, Fmt.locale)
                 Text(Fmt.date(store.v(path).date) + " — بتوقيت بغداد").font(.ox(12)).foregroundStyle(C.mute)
             }
             if let h = help { Text(h).font(.ox(12)).foregroundStyle(C.mute) }
@@ -437,7 +438,7 @@ struct StringListEditor: View {
             ForEach(items.indices, id: \.self) { i in
                 HStack(alignment: .top, spacing: 8) {
                     Text(Fmt.n(i + 1) + ".").font(.ox(13)).foregroundStyle(C.mute).padding(.top, 12)
-                    TextField(lang == "ar" ? "" : FieldView.hint(store.v(path + [.index(i)]), lang), text: binding(i), axis: .vertical).lineLimit(1...6).font(.ox(15))
+                    TextField(lang == "ar" ? "" : FieldView.hint(store.v(path + [.index(i)]), lang), text: binding(i), axis: .vertical).lineLimit(1...6).font(.ox(15, lang: lang))
                         .environment(\.layoutDirection, lang == "en" ? .leftToRight : .rightToLeft)
                         .padding(.vertical, 10)
                     Button { var a = items; a.remove(at: i); store.set(path, .array(a)); store.structural(path) } label: {

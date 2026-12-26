@@ -26,14 +26,13 @@ final class Session: ObservableObject {
     /// التحديث المتاح (إن وُجد) بصرف النظر عن «لاحقًا»
     var availableUpdate: JSON? { let u = app["update"]; if u.isObject, (u["build"].int ?? 0) > Bundle.main.build { return u }; return Optional<JSON>.none }
     /// آخر بناء اختار المستخدم تأجيله («لاحقًا»)
-    static var skippedBuild: Int {
-        max(UserDefaults.standard.integer(forKey: skippedKey), Int(Vault.get("skippedUpdateBuild") ?? "") ?? 0)
-    }
+    private var skipKey: String { Session.skippedKey + "." + me["username"].str }
+    var skippedBuild: Int { max(UserDefaults.standard.integer(forKey: skipKey), Int(Vault.get("skip." + me["username"].str) ?? "") ?? 0) }
     func skipUpdate(_ u: JSON) {
         // رقم البناء من التحديث المنشور نفسه (مصدره الخادم) أو من البطاقة
         let b = max(app["update"]["build"].int ?? 0, u["build"].int ?? 0)
-        UserDefaults.standard.set(b, forKey: Session.skippedKey)
-        Vault.set("skippedUpdateBuild", String(b))
+        UserDefaults.standard.set(b, forKey: skipKey)
+        Vault.set("skip." + me["username"].str, String(b))
         pendingUpdate = .none
     }
     /// فحص يدوي للتحديثات من الإعدادات
@@ -114,7 +113,7 @@ final class Session: ObservableObject {
         let up = app["update"], b = up["build"].int ?? 0
         if ProcessInfo.processInfo.environment["ORVEX_NO_UPDATE"] == "1" { return }
         // لا تظهر البطاقة تلقائيًا مرة أخرى بعد «لاحقًا» إلا إذا كان التحديث إلزاميًا أو صدر بناء أحدث
-        if up.isObject, b > Bundle.main.build, (up["mandatory"].isTrue && !isOwner) || b > Session.skippedBuild { if pendingUpdate == nil { pendingUpdate = up } }
+        if up.isObject, b > Bundle.main.build, (up["mandatory"].isTrue && !isOwner) || b > skippedBuild { if pendingUpdate == nil { pendingUpdate = up } }
     }
 
     func boot() async {
@@ -144,7 +143,7 @@ final class Session: ObservableObject {
     }
 
     func login(username: String, password: String) async throws {
-        let r = try await API.shared.post("/login", ["username": .string(username), "password": .string(password), "client": "app", "deviceId": .string(Vault.deviceId), "device": .string(UIDevice.current.name)])
+        let r = try await API.shared.post("/login", ["username": .string(username), "password": .string(password), "client": "app", "deviceId": .string(Vault.deviceId), "device": .string(DeviceName.current)])
         guard let t = r["token"].string else { throw APIError(status: 0, message: "لم يصل رمز الدخول من الخادم.") }
         API.shared.token = t
         UserDefaults.standard.set(username, forKey: "orvex.lastUser")
@@ -179,9 +178,8 @@ final class Session: ObservableObject {
     func ping() async {
         guard phase == .ready else { return }
         let d = UIDevice.current
-        var sys = utsname(); uname(&sys)
-        let model = withUnsafePointer(to: &sys.machine) { $0.withMemoryRebound(to: CChar.self, capacity: 1) { String(cString: $0) } }
-        if let r = try? await API.shared.post("/ping", ["page": .string(page), "device": ["model": .string(model), "os": .string(d.systemVersion), "app": .string(Bundle.main.version), "build": .number(Double(Bundle.main.build)), "name": .string(d.name)]]) {
+        let model = DeviceName.machine
+        if let r = try? await API.shared.post("/ping", ["page": .string(page), "device": ["model": .string(model), "os": .string(d.systemVersion), "app": .string(Bundle.main.version), "build": .number(Double(Bundle.main.build)), "name": .string(DeviceName.current)]]) {
             unread = r["unread"].int ?? 0
             if let a = r["alert"].object, let id = a["id"]?.int, id != lastAlertId {
                 lastAlertId = id; UserDefaults.standard.set(id, forKey: "orvex.lastAlert")
@@ -238,4 +236,20 @@ final class Confirmer: ObservableObject {
 enum Haptics {
     static func tap() { guard Prefs.useHaptics else { return }; UIImpactFeedbackGenerator(style: .light).impactOccurred() }
     static func notify(_ t: UINotificationFeedbackGenerator.FeedbackType) { guard Prefs.useHaptics else { return }; UINotificationFeedbackGenerator().notificationOccurred(t) }
+}
+
+/// اسم الجهاز المقروء («iPhone 16 Pro Max») بدل «iPhone» العام الذي يعيده النظام
+enum DeviceName {
+    static let machine: String = {
+        if let m = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] { return m }
+        var sys = utsname(); uname(&sys)
+        return withUnsafePointer(to: &sys.machine) { $0.withMemoryRebound(to: CChar.self, capacity: Int(_SYS_NAMELEN)) { String(cString: $0) } }
+    }()
+    private static let names: [String: String] = [
+        "iPhone11,2": "iPhone XS", "iPhone11,4": "iPhone XS Max", "iPhone11,6": "iPhone XS Max", "iPhone11,8": "iPhone XR", "iPhone12,1": "iPhone 11", "iPhone12,3": "iPhone 11 Pro", "iPhone12,5": "iPhone 11 Pro Max", "iPhone12,8": "iPhone SE",
+        "iPhone13,1": "iPhone 12 mini", "iPhone13,2": "iPhone 12", "iPhone13,3": "iPhone 12 Pro", "iPhone13,4": "iPhone 12 Pro Max", "iPhone14,2": "iPhone 13 Pro", "iPhone14,3": "iPhone 13 Pro Max", "iPhone14,4": "iPhone 13 mini", "iPhone14,5": "iPhone 13", "iPhone14,6": "iPhone SE",
+        "iPhone14,7": "iPhone 14", "iPhone14,8": "iPhone 14 Plus", "iPhone15,2": "iPhone 14 Pro", "iPhone15,3": "iPhone 14 Pro Max", "iPhone15,4": "iPhone 15", "iPhone15,5": "iPhone 15 Plus", "iPhone16,1": "iPhone 15 Pro", "iPhone16,2": "iPhone 15 Pro Max",
+        "iPhone17,1": "iPhone 16 Pro", "iPhone17,2": "iPhone 16 Pro Max", "iPhone17,3": "iPhone 16", "iPhone17,4": "iPhone 16 Plus", "iPhone17,5": "iPhone 16e", "iPhone18,1": "iPhone 17 Pro", "iPhone18,2": "iPhone 17 Pro Max", "iPhone18,3": "iPhone 17", "iPhone18,4": "iPhone Air",
+    ]
+    static var current: String { names[machine] ?? UIDevice.current.name }
 }

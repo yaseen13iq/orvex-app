@@ -66,7 +66,7 @@ struct WhenRow: View {
             }
             if let d {
                 DatePicker("", selection: store.date(path), displayedComponents: [.date, .hourAndMinute])
-                    .labelsHidden().environment(\.timeZone, Fmt.baghdad).environment(\.locale, Locale(identifier: "ar_IQ"))
+                    .labelsHidden().environment(\.timeZone, Fmt.baghdad).environment(\.locale, Fmt.locale)
                 Text(Fmt.date(d) + "، بتوقيت بغداد").font(.ox(12.5)).foregroundStyle(C.mute)
             } else { Text(emptyText).font(.ox(12.5)).foregroundStyle(C.mute) }
             if let h = help { Text(h).font(.ox(12.5)).foregroundStyle(C.bad) }
@@ -82,6 +82,7 @@ struct TextChoice: View {
     var text: String
     var on: Bool
     var ltr = false
+    var ku = false
     var action: () -> Void
     var body: some View {
         Button { action(); Haptics.tap() } label: {
@@ -89,7 +90,7 @@ struct TextChoice: View {
                 Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.system(size: 20)).foregroundStyle(on ? C.ok : C.line).padding(.top, 1)
                 VStack(alignment: .leading, spacing: 4) {
                     if let t = title { Text(t).font(.ox(14.5, .semibold)).foregroundStyle(C.ink) }
-                    Text(text).font(.ox(13.5)).foregroundStyle(title == nil ? C.ink : C.ink2).lineSpacing(2).multilineTextAlignment(.leading)
+                    Text(text).font(.ox(13.5, lang: ku ? "ku" : "")).foregroundStyle(title == nil ? C.ink : C.ink2).lineSpacing(2).multilineTextAlignment(.leading)
                         .environment(\.layoutDirection, ltr ? .leftToRight : .rightToLeft)
                 }
                 Spacer(minLength: 0)

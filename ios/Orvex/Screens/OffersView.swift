@@ -132,7 +132,7 @@ struct OffersView: View {
         let k = Offer.kind(p)
         SectionTitle("نوع العرض")
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-            ForEach([("free", "أشهر مجانية", "calendar.badge.plus"), ("price", "سعر أقل", "tag.fill"), ("gift", "هدية", "gift.fill"), ("text", "نص من عندك", "textformat")], id: \.0) { x in
+            ForEach([("free", "أشهر مجانية", "calendar.badge.plus"), ("price", "سعر أقل", "tag.fill"), ("gift", "هدية", "gift.fill"), ("text", "نص خاص بك", "textformat")], id: \.0) { x in
                 let on = k == x.0 && (g["enabled"].isTrue || !g["kind"].str.isEmpty)
                 Button { setKind(x.0) } label: {
                     HStack(spacing: 10) {
@@ -220,7 +220,10 @@ struct OffersView: View {
             SliderRow(title: "سرعة الحركة", value: store.num(seg("speed"), 100), range: 40...250, step: 10)
         }
     }
-    func opts(_ k: String) -> [(String, String)] { v[k].arr.map { ($0["k"].str, $0["n"].str) } }
+    func opts(_ k: String) -> [(String, String)] {
+        let own = ["sheen": "لمعة على البطاقة كلها", "lift": "بطاقة بارزة أكبر"]
+        return v[k].arr.map { ($0["k"].str, own[$0["k"].str] ?? $0["n"].str) }
+    }
 
     // MARK: الوقت
     @ViewBuilder var timeBody: some View {

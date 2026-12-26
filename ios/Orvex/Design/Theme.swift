@@ -85,6 +85,8 @@ extension Font {
         switch w { case .bold, .heavy, .black: name = "ReadexPro-Bold"; case .semibold: name = "ReadexPro-SemiBold"; case .medium: name = "ReadexPro-Medium"; default: name = "ReadexPro-Regular" }
         return .custom(name, size: size, relativeTo: s)
     }
+    /// خط Readex لا يحتوي الحروف الكردية (ێ ۆ ڕ ە)، فيُستخدم خط النظام لها
+    static func ox(_ size: CGFloat, _ w: Font.Weight = .regular, lang: String) -> Font { lang == "ku" ? .system(size: size, weight: w) : .ox(size, w) }
     /// خط الأرقام الكبيرة
     static func num(_ size: CGFloat, _ w: Font.Weight = .bold) -> Font {
         let name: String

@@ -194,7 +194,7 @@ struct GateView: View {
                 let names = store.meta["v3"]["gate"]["styles"].arr
                 ForEach(Array(names.enumerated()), id: \.offset) { _, x in
                     let t = lines.styles.first { $0["k"].str == x["k"].str }?["text"] ?? .null
-                    TextChoice(title: x["n"].str, text: t[pvLang].string ?? t.ar, on: g["smart"]["style"].str == x["k"].str, ltr: pvLang == "en") { store.set(P("gate", "smart", "style"), x["k"]) }
+                    TextChoice(title: x["n"].str, text: t[pvLang].string ?? t.ar, on: g["smart"]["style"].str == x["k"].str, ltr: pvLang == "en", ku: pvLang == "ku") { store.set(P("gate", "smart", "style"), x["k"]) }
                 }
             }
             if !lines.phases.isEmpty {
@@ -263,7 +263,7 @@ struct GateView: View {
                             Text(x["n"].str).font(.ox(14, .semibold)).foregroundStyle(C.ink)
                             if on { Pill(text: "الآن", tone: "ok") }
                         }
-                        Text(x["text"][pvLang].string ?? x["text"].ar).font(.ox(13.5)).foregroundStyle(C.ink2).lineSpacing(2)
+                        Text(x["text"][pvLang].string ?? x["text"].ar).font(.ox(13.5, lang: pvLang)).foregroundStyle(C.ink2).lineSpacing(2)
                     }.padding(.bottom, last ? 0 : 16)
                     Spacer(minLength: 0)
                 }.fixedSize(horizontal: false, vertical: true)
@@ -280,7 +280,7 @@ struct GateView: View {
                 SectionTitle("نصوص جاهزة", trailing: "باللغات الثلاث")
                 Card {
                     ForEach(Array(lib.enumerated()), id: \.offset) { _, x in
-                        TextChoice(text: x[pvLang].string ?? x.ar, on: x["ar"].str == g["text"]["ar"].str, ltr: pvLang == "en") { store.set(P("gate", "text"), x) }
+                        TextChoice(text: x[pvLang].string ?? x.ar, on: x["ar"].str == g["text"]["ar"].str, ltr: pvLang == "en", ku: pvLang == "ku") { store.set(P("gate", "text"), x) }
                     }
                 }
             }

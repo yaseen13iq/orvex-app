@@ -72,8 +72,8 @@ struct StatsView: View {
                         LineMark(x: .value("اليوم", p.date, unit: .day), y: .value("العدد", p.v))
                             .foregroundStyle(C.info).interpolationMethod(.monotone).lineStyle(StrokeStyle(lineWidth: 2.2))
                     }
-                    .chartXAxis { AxisMarks(values: .automatic(desiredCount: 5)) { _ in AxisGridLine().foregroundStyle(C.line); AxisValueLabel(format: .dateTime.day().month(.abbreviated)).font(.ox(10)) } }
-                    .chartYAxis { AxisMarks { _ in AxisGridLine().foregroundStyle(C.line); AxisValueLabel().font(.ox(10)) } }
+                    .chartXAxis { AxisMarks(values: .automatic(desiredCount: 5)) { _ in AxisGridLine().foregroundStyle(C.line); AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(Fmt.locale)).font(.ox(10)) } }
+                    .chartYAxis { AxisMarks { v in AxisGridLine().foregroundStyle(C.line); AxisValueLabel { if let n = v.as(Double.self) { Text(verbatim: Fmt.n(n)).font(.ox(10)) } } } }
                     .frame(height: 190)
                 }
             }

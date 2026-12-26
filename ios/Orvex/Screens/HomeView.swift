@@ -65,7 +65,7 @@ struct HomeView: View {
             Text(s["gate"]["texts"]["ar"].string ?? s["gate"]["text"].str).font(.ox(18, .semibold)).foregroundStyle(.white).lineSpacing(5).padding(.top, 6)
                 .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("gateSentence")
             if let n = next {
-                Label("\(n.0) \(Fmt.date(n.1))", systemImage: "clock").font(.ox(12.5)).foregroundStyle(dim).padding(.top, 10)
+                Label("\u{200F}\(n.0) \(Fmt.date(n.1))", systemImage: "clock").font(.ox(12.5)).foregroundStyle(dim).padding(.top, 10)
             }
             if session.canAny(["gate", "gate.state", "gate.schedule"]) {
                 HStack(spacing: 10) {

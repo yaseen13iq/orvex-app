@@ -62,7 +62,7 @@ struct UsersView: View {
                             Circle().fill(C.ok).frame(width: 9, height: 9)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(p["name"].str).font(.ox(15, .medium)).foregroundStyle(C.ink)
-                                Text("\(p["client"].str == "app" ? "في التطبيق" : "في لوحة التحكم") · \(ScreenNames.name(p["page"].str))").font(.ox(12)).foregroundStyle(C.mute)
+                                Text("\u{200F}\(p["client"].str == "app" ? "في التطبيق" : "في لوحة التحكم") · \(ScreenNames.name(p["page"].str))").font(.ox(12)).foregroundStyle(C.mute)
                             }
                             Spacer()
                             Text("منذ " + Fmt.span(Int(Date().timeIntervalSince(p["since"].date ?? Date())))).font(.ox(12)).foregroundStyle(C.mute)
@@ -132,6 +132,11 @@ struct UserEditView: View {
     @State private var askDelete = false
     @State private var filled = false
     var isNew: Bool { id == "new" }
+    /// أخفاه المسؤول عن الجميع من «ما يظهر للمشرفين»
+    func offAll(_ k: String) -> Bool {
+        let c = ConfigStore.shared, o = c.cfg["app"]["mods"]["off"][k]
+        return o.bool ?? c.meta["v3"]["mods"]["off"].arr.contains { $0.string == k }
+    }
     var isOwnerAcc: Bool { u["role"].str == "owner" }
 
     var body: some View {
@@ -159,7 +164,7 @@ struct UserEditView: View {
                     Card {
                         ForEach(g.1.indices, id: \.self) { pi in
                             let p = g.1[pi]
-                            ToggleRow(title: p.n, sub: p.s ? "إجراء حسّاس" : nil, isOn: Binding(get: { perms.contains(p.k) }, set: { if $0 { perms.insert(p.k) } else { perms.remove(p.k) } }))
+                            ToggleRow(title: p.n, sub: offAll(p.k) ? "مخفي الآن عن كل المشرفين" : p.s ? "إجراء حسّاس" : nil, isOn: Binding(get: { perms.contains(p.k) }, set: { if $0 { perms.insert(p.k) } else { perms.remove(p.k) } }))
                         }
                     }
                 }
@@ -328,7 +333,7 @@ struct HistoryView: View {
                             Text(String(v["uname"].str.prefix(1)).uppercased()).font(.ox(13, .semibold)).foregroundStyle(C.ink).frame(width: 32, height: 32).background(C.fill, in: Circle())
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(v["what"].str).font(.ox(14.5, .medium)).foregroundStyle(C.ink).lineLimit(3).multilineTextAlignment(.leading)
-                                Text("\(v["uname"].str) · \(Fmt.date(v["at"].date))\(v["kind"].str == "undo" ? " · تراجع" : v["kind"].str == "restore" ? " · استعادة" : "")").font(.ox(12)).foregroundStyle(C.mute)
+                                Text("\u{200F}\(v["uname"].str) · \(Fmt.date(v["at"].date))\(v["kind"].str == "undo" ? " · تراجع" : v["kind"].str == "restore" ? " · استعادة" : "")").font(.ox(12)).foregroundStyle(C.mute)
                             }
                             Spacer(minLength: 4)
                             Image(systemName: "chevron.left").font(.system(size: 13, weight: .semibold)).foregroundStyle(C.mute.opacity(0.6)).padding(.top, 8)
@@ -498,7 +503,7 @@ struct LogRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text((showUser && !l["uname"].str.isEmpty ? l["uname"].str + " " : "") + info.0).font(.ox(14.5, .medium)).foregroundStyle(C.ink)
                 if !l["detail"].str.isEmpty { Text(l["detail"].str).font(.ox(12.5)).foregroundStyle(C.ink2).lineLimit(3) }
-                Text("\(Fmt.ago(l["at"].date))\(l["ip"].str.isEmpty ? "" : " · \(flag(l["country"].str)) \(l["ip"].str)")").font(.ox(11.5)).foregroundStyle(C.mute)
+                Text("\u{200F}\(Fmt.ago(l["at"].date))\(l["ip"].str.isEmpty ? "" : " · \(flag(l["country"].str)) \(l["ip"].str)")").font(.ox(11.5)).foregroundStyle(C.mute)
             }
             Spacer(minLength: 0)
         }.padding(.horizontal, 14).padding(.vertical, 10)
@@ -524,7 +529,7 @@ struct InboxView: View {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(n["title"].str).font(.ox(15, .semibold)).foregroundStyle(C.ink)
                                     if !n["body"].str.isEmpty { Text(n["body"].str).font(.ox(13.5)).foregroundStyle(C.ink2).lineSpacing(2) }
-                                    Text("\(n["by"].str) · \(Fmt.ago(n["at"].date))").font(.ox(11.5)).foregroundStyle(C.mute)
+                                    Text("\u{200F}\(n["by"].str) · \(Fmt.ago(n["at"].date))").font(.ox(11.5)).foregroundStyle(C.mute)
                                 }
                                 Spacer(minLength: 0)
                                 if !n["read"].isTrue { Circle().fill(C.info).frame(width: 8, height: 8).padding(.top, 6) }
@@ -567,7 +572,7 @@ struct SendNoteView: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(n["title"].str).font(.ox(14.5, .medium)).foregroundStyle(C.ink)
-                                Text("\(Fmt.ago(n["at"].date)) · قرأه \(Fmt.n(n["reads"]))").font(.ox(12)).foregroundStyle(C.mute)
+                                Text("\u{200F}\(Fmt.ago(n["at"].date)) · قرأه \(Fmt.n(n["reads"]))").font(.ox(12)).foregroundStyle(C.mute)
                             }
                             Spacer()
                             Button { Task { _ = try? await API.shared.post("/notes/\(n["id"].str)/delete"); await sent.load() } } label: { Image(systemName: "trash").foregroundStyle(C.bad) }.buttonStyle(.plain).accessibilityLabel("حذف")

@@ -47,11 +47,17 @@ final class SmokeTests: XCTestCase {
     func bad(_ a: XCUIApplication) -> Bool {
         a.staticTexts["الصفحة غير موجودة"].exists || a.staticTexts["تعذّر تحميل هذه الصفحة"].exists || a.staticTexts["غير متاح"].exists
     }
-    /// يمرّر الصفحة حتى يظهر العنصر
+    /// يمرّر الصفحة بخطوات صغيرة حتى يظهر العنصر في الجزء الواضح من الشاشة
+    func nudge(_ a: XCUIApplication, up: Bool) {
+        let p = a.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: up ? 0.68 : 0.35)), q = a.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: up ? 0.35 : 0.68))
+        p.press(forDuration: 0.05, thenDragTo: q, withVelocity: .default, thenHoldForDuration: 0.1)
+    }
     @discardableResult
-    func reveal(_ a: XCUIApplication, _ e: XCUIElement, _ max: Int = 12) -> Bool {
-        for _ in 0..<max { if e.exists && e.isHittable { return true }; a.swipeUp(velocity: .slow) }
-        return e.exists && e.isHittable
+    func reveal(_ a: XCUIApplication, _ e: XCUIElement, _ max: Int = 14) -> Bool {
+        func seen() -> Bool { guard e.exists else { return false }; let y = e.frame.midY, h = a.frame.height; return y > h * 0.16 && y < h * 0.8 && e.isHittable }
+        for _ in 0..<max { if seen() { return true }; nudge(a, up: true) }
+        for _ in 0..<(max * 2) { if seen() { return true }; nudge(a, up: false) }
+        return seen()
     }
     /// المفتاح في أقصى اليسار لأن الواجهة من اليمين
     func flip(_ e: XCUIElement) { e.coordinate(withNormalizedOffset: CGVector(dx: 0.09, dy: 0.5)).tap() }

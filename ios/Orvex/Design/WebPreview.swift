@@ -117,7 +117,7 @@ struct PreviewControls: View {
     @AppStorage("orvex.pvTheme") private var theme = "dark"
     var body: some View {
         HStack(spacing: 10) {
-            Picker("لغة المعاينة", selection: $lang) { Text("عربي").tag("ar"); Text("کوردی").tag("ku"); Text("English").tag("en") }
+            Picker("لغة المعاينة", selection: $lang) { Text("عربي").tag("ar"); Text("كردي").tag("ku"); Text("English").tag("en") }
                 .pickerStyle(.segmented).accessibilityIdentifier("pvLang")
             Button { theme = theme == "dark" ? "light" : "dark"; Haptics.tap() } label: {
                 Image(systemName: theme == "dark" ? "moon.fill" : "sun.max.fill").font(.system(size: 15, weight: .semibold)).foregroundStyle(C.ink)
@@ -152,15 +152,9 @@ struct SitePreview: View {
     var body: some View {
         VStack(spacing: 10) {
             PreviewControls()
-            ZStack(alignment: .bottom) {
+            ZStack {
                 WebBox(html: m.html, height: $h, measure: measure)
                     .frame(height: h).frame(height: tall && !open ? limit : h, alignment: .top).clipped()
-                if tall {
-                    Button { withAnimation(.snappy) { open.toggle() } } label: {
-                        Label(open ? "تصغير" : "عرض كاملة", systemImage: open ? "chevron.up" : "chevron.down").font(.ox(13, .medium)).foregroundStyle(.white)
-                            .padding(.horizontal, 14).padding(.vertical, 8).background(.black.opacity(0.72), in: Capsule()).padding(.bottom, 10)
-                    }.buttonStyle(.plain)
-                }
                 if let e = m.error, m.html.isEmpty { Text(e).font(.ox(13)).foregroundStyle(C.mute).padding(20) }
             }
             .background(theme == "dark" ? Color(hex: 0x0D0E12) : Color(hex: 0xF5F3EE))
@@ -168,6 +162,11 @@ struct SitePreview: View {
             .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(C.line))
             .overlay(alignment: .topLeading) { if m.loading { ProgressView().padding(8).background(.ultraThinMaterial, in: Circle()).padding(10) } }
             .accessibilityElement(children: .ignore).accessibilityLabel("معاينة من الموقع").accessibilityIdentifier("sitePreview")
+            if tall {
+                Button { withAnimation(.snappy) { open.toggle() } } label: {
+                    Label(open ? "تصغير المعاينة" : "عرض المعاينة كاملة", systemImage: open ? "chevron.up" : "chevron.down").font(.ox(13.5, .medium)).foregroundStyle(C.info).frame(maxWidth: .infinity).frame(height: 34).contentShape(Rectangle())
+                }.buttonStyle(.plain)
+            }
         }
         .padding(.horizontal, 16)
         .onAppear { go(0) }

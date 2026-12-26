@@ -70,10 +70,10 @@ struct LangsView: View {
     @StateObject private var r = Remote("/i18n")
     var items: [JSON] { r.data["items"].arr }
     var body: some View {
-        Page(title: "اللغات والترجمة", intro: "الموقع بثلاث لغات: العربية والكردية (سۆراني) والإنجليزية. أي نص تغيّره دون ترجمة يظهر هنا حتى لا تختلط اللغات.", id: "langs") {
+        Page(title: "اللغات والترجمة", intro: "الموقع بثلاث لغات: العربية والكردية السورانية والإنجليزية. أي نص تغيّره دون ترجمة يظهر هنا حتى لا تختلط اللغات.", id: "langs") {
             if session.can("look") {
                 SectionTitle("لغة الزائر الجديد")
-                Card { FieldView(path: P("ui", "lang"), field: Field("ui.lang", "اللغة", .choice([("ar", "العربية"), ("ku", "الكردية (سۆراني)"), ("en", "الإنجليزية")]))) }
+                Card { FieldView(path: P("ui", "lang"), field: Field("ui.lang", "اللغة", .choice([("ar", "العربية"), ("ku", "الكردية السورانية"), ("en", "الإنجليزية")]))) }
                 SectionFooter("يستطيع الزائر تغييرها من زر اللغة، وتبقى محفوظة عنده.")
             }
             SectionTitle("نصوص تنقصها الترجمة", trailing: r.loaded && !items.isEmpty ? Fmt.n(items.count) : nil)
@@ -93,7 +93,7 @@ struct LangsView: View {
                 Text(FieldNames.label(p)).font(.ox(12.5)).foregroundStyle(C.mute)
                 Text(x["ar"].string ?? store.v(p)["ar"].str).font(.ox(15)).foregroundStyle(C.ink).lineLimit(4)
             }.frame(maxWidth: .infinity, alignment: .leading).padding(14)
-            if i18n, x["ku"].isTrue { TextBlock(title: "بالكردية", text: store.text(p, lang: "ku"), multiline: true) }
+            if i18n, x["ku"].isTrue { TextBlock(title: "بالكردية", text: store.text(p, lang: "ku"), multiline: true, ku: true) }
             if i18n, x["en"].isTrue { TextBlock(title: "بالإنجليزية", text: store.text(p, lang: "en"), ltr: true, multiline: true) }
         }
     }
@@ -210,7 +210,7 @@ struct UIWordRow: View {
                 } label: { Image(systemName: "ellipsis.circle").font(.system(size: 18)).foregroundStyle(C.mute).frame(width: 32, height: 28) }
             }
             TextField("بالعربية", text: binding("ar", u), axis: .vertical).font(.ox(15)).foregroundStyle(C.ink)
-            TextField(u["oku"].str.isEmpty ? "کوردی" : u["oku"].str, text: kurdish, axis: .vertical).font(.ox(14)).foregroundStyle(C.ink2)
+            TextField(u["oku"].str.isEmpty ? "بالكردية" : u["oku"].str, text: kurdish, axis: .vertical).font(.ox(14, lang: "ku")).foregroundStyle(C.ink2)
             TextField("English", text: binding("en", u), axis: .vertical).font(.ox(14)).foregroundStyle(C.ink2).environment(\.layoutDirection, .leftToRight)
         }
         .opacity(hidden ? 0.55 : 1)

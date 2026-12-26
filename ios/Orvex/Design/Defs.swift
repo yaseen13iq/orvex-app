@@ -204,7 +204,7 @@ enum Defs {
             FormSection(nil, [
                 F("ui.theme", "الوضع", .choice([("dark", "داكن"), ("light", "فاتح")])),
                 F("ui.accent", "اللون الأساسي", .choice([("ember", "برتقالي"), ("brass", "نحاسي"), ("jade", "أخضر")])),
-                F("ui.lang", "اللغة", .choice([("ar", "العربية"), ("ku", "الكردية (سۆراني)"), ("en", "الإنجليزية")])),
+                F("ui.lang", "اللغة", .choice([("ar", "العربية"), ("ku", "الكردية السورانية"), ("en", "الإنجليزية")])),
                 F("ui.density", "التباعد", .choice([("comfortable", "مريح"), ("compact", "مضغوط")])),
                 F("ui.motion", "الحركة", .choice([("full", "كاملة"), ("reduced", "مخفّفة")])),
                 F("ui.showGrain", "ملمس الخلفية", .toggle),

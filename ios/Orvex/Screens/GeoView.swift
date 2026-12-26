@@ -38,7 +38,7 @@ struct GeoView: View {
                         Text(flag(cc)).font(.system(size: 24))
                         Text(countryName(cc)).font(.ox(15.5)).foregroundStyle(C.ink)
                         Spacer()
-                        if let n = stats.data["byCountry"][cc].double, n > 0 { Text("\(Fmt.n(n)) محاولة").font(.ox(12)).foregroundStyle(C.mute) }
+                        if let n = stats.data["byCountry"][cc].double, n > 0 { Text("\u{200F}\(Fmt.n(n)) محاولة").font(.ox(12)).foregroundStyle(C.mute) }
                         Button { put("countries", .array(g["countries"].arr.filter { $0.str != cc })) } label: { Image(systemName: "minus.circle.fill").foregroundStyle(C.bad) }
                             .buttonStyle(.plain).accessibilityLabel("إزالة " + countryName(cc))
                     }.padding(.horizontal, 14).frame(minHeight: 52)

@@ -115,7 +115,7 @@ struct FileRow: View {
             }
             VStack(alignment: .leading, spacing: 3) {
                 Text(f["name"].str).font(.ox(14.5, .medium)).foregroundStyle(C.ink).lineLimit(1).truncationMode(.middle)
-                Text("\(Fmt.bytes(f["size"].double ?? 0)) · \(Fmt.ago(f["at"].date))").font(.ox(12)).foregroundStyle(C.mute)
+                Text("\u{200F}\(Fmt.bytes(f["size"].double ?? 0)) · \(Fmt.ago(f["at"].date))").font(.ox(12)).foregroundStyle(C.mute)
             }
             Spacer(minLength: 0)
             Menu {
@@ -208,7 +208,7 @@ struct SystemView: View {
                         ForEach(Array(errs.data["items"].arr.prefix(15).enumerated()), id: \.offset) { _, e in
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(e["msg"].str).font(.system(size: 12.5, design: .monospaced)).foregroundStyle(C.ink2).lineLimit(3).environment(\.layoutDirection, .leftToRight)
-                                Text("\(e["path"].str) · \(Fmt.ago(e["at"].date))").font(.ox(11.5)).foregroundStyle(C.mute)
+                                Text("\u{200F}\(e["path"].str) · \(Fmt.ago(e["at"].date))").font(.ox(11.5)).foregroundStyle(C.mute)
                             }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 14).padding(.vertical, 10)
                         }
                     }

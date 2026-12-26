@@ -15,7 +15,7 @@ struct OrvexApp: App {
         WindowGroup {
             RootView()
                 .environment(\.layoutDirection, .rightToLeft)
-                .environment(\.locale, Locale(identifier: "ar_IQ"))
+                .environment(\.locale, Fmt.locale)
                 .environmentObject(session)
                 .environmentObject(prefs)
                 .preferredColorScheme(prefs.colorScheme)

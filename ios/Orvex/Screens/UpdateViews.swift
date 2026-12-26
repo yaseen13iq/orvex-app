@@ -343,7 +343,7 @@ struct AppUpdatesView: View {
                         HStack(spacing: 12) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(x["name"].str).font(.ox(15, .medium)).foregroundStyle(C.ink)
-                                Text(x["version"].str.isEmpty ? "لم يفتح التطبيق بعد" : "\(x["version"].str)\(b > 0 ? " (بناء \(Fmt.n(b)))" : "")، \(Fmt.ago(x["seen"].date))").font(.ox(12.5)).foregroundStyle(C.mute)
+                                Text(x["version"].str.isEmpty ? "لم يفتح التطبيق بعد" : "\u{200F}\(x["version"].str)\(b > 0 ? " (بناء \(Fmt.n(b)))" : "")، \(Fmt.ago(x["seen"].date))").font(.ox(12.5)).foregroundStyle(C.mute)
                             }
                             Spacer()
                             if !x["version"].str.isEmpty, target > 0 { Pill(text: b >= target ? "محدّث" : "لم يحدّث", tone: b >= target ? "ok" : "warn") }

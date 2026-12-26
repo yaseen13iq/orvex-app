@@ -14,7 +14,7 @@ enum Fmt {
     static func n(_ j: JSON) -> String { n(j.double) }
     static func money(_ v: Double?, _ cur: String = "IQD") -> String {
         guard let v else { return "—" }
-        return cur == "USD" ? "$" + n(v) : n(v) + " د.ع"
+        return cur == "USD" ? "\u{2066}$" + n(v) + "\u{2069}" : n(v) + " د.ع"
     }
     static func percent(_ v: Double) -> String { n((v * 100).rounded()) + "٪" }
     static func bytes(_ b: Double) -> String {
@@ -90,6 +90,11 @@ extension Color {
     init(hex: UInt32, alpha: Double = 1) {
         self.init(.sRGB, red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255, opacity: alpha)
     }
+}
+
+extension String {
+    /// يثبّت اتجاه السطر من اليمين إذا كان فيه عربي وبدأ برقم أو كلمة لاتينية
+    var rtl: String { range(of: "[\\u0600-\\u06FF]", options: .regularExpression) == nil ? self : "\u{200F}" + self }
 }
 
 extension JSON {

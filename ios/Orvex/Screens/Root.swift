@@ -50,7 +50,7 @@ struct MainTabs: View {
             Tab("الحساب", systemImage: "person.crop.circle", value: "account") {
                 NavigationStack(path: $router.accountPath) { AccountView().withDestinations() }.saveBar()
             }
-            .badge(session.unread)
+            .badge(session.unread > 0 ? Text(verbatim: Fmt.n(session.unread)) : nil)
         }
         .onChange(of: router.tab) { _, _ in Haptics.tap() }
         .onChange(of: session.showsAdmin) { _, v in if !v, router.tab == "admin" { router.tab = "home" } }

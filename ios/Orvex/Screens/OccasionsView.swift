@@ -118,7 +118,7 @@ struct OccStartSheet: View {
                 TextChoice(title: "حتى أوقفها بنفسي", text: "تبقى ظاهرة في الموقع بلا موعد نهاية.", on: !byDate) { byDate = false }
                 TextChoice(title: "حتى يوم محدّد", text: "تتوقف وحدها بعد نهاية هذا اليوم.", on: byDate) { byDate = true }
                 if byDate {
-                    DatePicker("آخر يوم", selection: $until, in: Date()..., displayedComponents: .date).font(.ox(15)).environment(\.timeZone, Fmt.baghdad).environment(\.locale, Locale(identifier: "ar_IQ")).padding(.horizontal, 14).frame(minHeight: 54)
+                    DatePicker("آخر يوم", selection: $until, in: Date()..., displayedComponents: .date).font(.ox(15)).environment(\.timeZone, Fmt.baghdad).environment(\.locale, Fmt.locale).padding(.horizontal, 14).frame(minHeight: 54)
                 }
             }.padding(.top, 18)
             Spacer(minLength: 16)
@@ -207,7 +207,7 @@ struct OccasionEditView: View {
         SectionTitle("الاسم والتاريخ")
         LangSwitch(lang: $lang).padding(.bottom, 10)
         Card {
-            TextBlock(title: "اسم المناسبة" + FieldView.suffix(lang), placeholder: hint("name"), text: words("name"), ltr: lang == "en")
+            TextBlock(title: "اسم المناسبة" + FieldView.suffix(lang), placeholder: hint("name"), text: words("name"), ltr: lang == "en", ku: lang == "ku")
             ToggleRow(title: "تشغيلها تلقائيًا في تاريخها", sub: "تظهر وحدها كل سنة وتتوقف بعد انتهائها", isOn: on("auto"))
             if v("auto").isTrue { stepper("تبدأ قبل موعدها بـ", num("pre"), 0...30) }
             PickRow(title: "مكان الظهور", options: [("home", "الصفحة الرئيسية فقط"), ("all", "كل صفحات الموقع")], selection: sel("pages"))
@@ -234,8 +234,8 @@ struct OccasionEditView: View {
         Card {
             PickRow(title: "الشكل", options: [("slim", "شريط صغير"), ("chip", "شارة"), ("float", "عائمة أسفل الشاشة"), ("card", "بطاقة كبيرة"), ("none", "بدون بطاقة")], selection: sel("banner", "style"))
             if v("banner", "style").str != "none" {
-                TextBlock(title: "العنوان" + FieldView.suffix(lang), placeholder: hint("banner", "title"), text: words("banner", "title"), ltr: lang == "en")
-                TextBlock(title: "الرسالة" + FieldView.suffix(lang), placeholder: hint("banner", "text"), text: words("banner", "text"), ltr: lang == "en", multiline: true)
+                TextBlock(title: "العنوان" + FieldView.suffix(lang), placeholder: hint("banner", "title"), text: words("banner", "title"), ltr: lang == "en", ku: lang == "ku")
+                TextBlock(title: "الرسالة" + FieldView.suffix(lang), placeholder: hint("banner", "text"), text: words("banner", "text"), ltr: lang == "en", multiline: true, ku: lang == "ku")
                 if ["slim", "card"].contains(v("banner", "style").str) { ToggleRow(title: "إظهار الرسالة", sub: v("banner", "style").str == "slim" ? "بجانب العنوان، وتختفي على الهاتف" : nil, isOn: on("banner", "showText")) }
                 ToggleRow(title: "إظهار الرسمة", isOn: on("banner", "showArt"))
                 if v("banner", "showArt").isTrue { ChoiceRow(title: "الرسمة", options: Occ.meta["arts"].arr.map { ($0.str, Occ.artNames[$0.str] ?? $0.str) }, selection: sel("banner", "art")) }
@@ -257,7 +257,7 @@ struct OccasionEditView: View {
                     ToggleRow(title: "الزائر يستطيع إغلاقها", isOn: on("banner", "dismiss"))
                     ToggleRow(title: "زر داخل البطاقة", isOn: on("banner", "btn"))
                     if v("banner", "btn").isTrue {
-                        TextBlock(title: "نص الزر" + FieldView.suffix(lang), placeholder: hint("banner", "btnText"), text: words("banner", "btnText"), ltr: lang == "en")
+                        TextBlock(title: "نص الزر" + FieldView.suffix(lang), placeholder: hint("banner", "btnText"), text: words("banner", "btnText"), ltr: lang == "en", ku: lang == "ku")
                         ChoiceRow(title: "وجهة الزر", options: links, selection: sel("banner", "btnLink"))
                         if v("banner", "btnLink").str.hasPrefix("http") { TextBlock(title: "الرابط", placeholder: "https://", text: sel("banner", "btnLink"), ltr: true, keyboard: .URL) }
                     }

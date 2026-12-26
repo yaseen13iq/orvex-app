@@ -111,8 +111,8 @@ struct RowContent: View {
         HStack(spacing: 12) {
             if let i = icon { IconTile(icon: i, color: color) }
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.ox(15.5, .medium)).foregroundStyle(C.ink).multilineTextAlignment(.leading)
-                if let s = sub, !s.isEmpty { Text(s).font(.ox(12.5)).foregroundStyle(C.mute).lineLimit(2).multilineTextAlignment(.leading) }
+                Text(title.rtl).font(.ox(15.5, .medium)).foregroundStyle(C.ink).multilineTextAlignment(.leading)
+                if let s = sub, !s.isEmpty { Text(s.rtl).font(.ox(12.5)).foregroundStyle(C.mute).lineLimit(2).multilineTextAlignment(.leading) }
             }
             Spacer(minLength: 8)
             if let p = pill { Pill(text: p.0, tone: p.1) }
@@ -185,7 +185,7 @@ struct InfoRow: View {
         HStack(spacing: 10) {
             Text(title).font(.ox(15)).foregroundStyle(C.ink2)
             Spacer(minLength: 10)
-            Text(value).font(.ox(14.5, .medium)).foregroundStyle(tone == nil ? C.ink : C.tone(tone)).multilineTextAlignment(.trailing).lineLimit(2)
+            Text(value.rtl).font(.ox(14.5, .medium)).foregroundStyle(tone == nil ? C.ink : C.tone(tone)).multilineTextAlignment(.trailing).lineLimit(2)
         }
         .padding(.horizontal, 14).frame(minHeight: 50)
     }
@@ -227,10 +227,9 @@ struct PrimaryButton: View {
                 else if let i = icon { Image(systemName: i).font(.system(size: 16, weight: .semibold)) }
                 Text(title).font(.ox(16, .semibold))
             }
-            .foregroundStyle(tone == nil ? C.onPrimary : .white)
+            .foregroundStyle(disabled ? C.mute : tone == nil ? C.onPrimary : .white)
             .frame(maxWidth: .infinity).frame(height: 52)
-            .background(tone == nil ? C.primary : C.tone(tone), in: Capsule())
-            .opacity(disabled ? 0.35 : 1)
+            .background(disabled ? C.line : tone == nil ? C.primary : C.tone(tone), in: Capsule())
         }
         .buttonStyle(.plain)
         .disabled(disabled || busy)
@@ -249,7 +248,7 @@ struct KPI: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title).font(.ox(12.5)).foregroundStyle(C.mute).lineLimit(1)
             Text(value).font(.num(25)).foregroundStyle(C.ink).lineLimit(1).minimumScaleFactor(0.6).contentTransition(.numericText())
-            if let f = foot { Text(f).font(.ox(11.5)).foregroundStyle(C.tone(tone ?? "mute")).lineLimit(1) }
+            Text(foot ?? " ").font(.ox(11.5)).foregroundStyle(C.tone(tone ?? "mute")).lineLimit(1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
