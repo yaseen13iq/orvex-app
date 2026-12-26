@@ -1,0 +1,177 @@
+Application, 0x101a5eff0, pid: 14053, label: 'أورفيكس' <App element pid: 14053>
+  Window (Main), 0x101a5f410, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4359013952.4>
+    Other, 0x101a65160, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4359013216.5>
+      Other, 0x101a660c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4359017232.6>
+        Other, 0x101a5e7b0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4359002992.7>
+          Other, 0x101a5ebd0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4359736128.8>
+            Other, 0x101a661e0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4359055888.9>
+              Other, 0x101a66300, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4357939968.10>
+                Other, 0x101a67380, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4359107296.12>
+                  Other, 0x101a674a0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4358507200.15>
+                    Other, 0x101a675c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4359791952.18>
+                      Other, 0x101a676e0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4359791168.21>
+                        Other, 0x101a67800, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4451703568.27>
+                          NavigationBar, 0x101a67aa0, {{0.0, 62.0}, {402.0, 111.3}}, identifier: 'الرئيسية' <AX element pid: 14053, elementOrHash.elementID: 4358502256.35>
+                            Other, 0x101a67bc0, {{20.0, 66.0}, {37.7, 36.0}}, identifier: 'searchBtn', label: 'البحث' <AX element pid: 14053, elementOrHash.elementID: 4390817280.45>
+                              Other, 0x101a67ce0, {{20.0, 66.0}, {37.7, 36.0}} <AX element pid: 14053, elementOrHash.elementID: 4451921168.51>
+                                Button, 0x101a67e00, {{20.0, 66.0}, {37.7, 36.0}}, identifier: 'searchBtn', label: 'البحث' <AX element pid: 14053, elementOrHash.elementID: 4451904672.55>
+                            StaticText, 0x101a67f20, {{262.3, 120.0}, {123.7, 45.3}}, label: 'الرئيسية' <AX element pid: 14053, elementOrHash.elementID: 4356655520.46>
+                          Other, 0x101a68040, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4451705904.36>
+                            Other, 0x101a68160, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4359046464.47>
+                              Other, 0x101a68280, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4356107616.52>
+                                Other, 0x101a683a0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4868695296.56>
+                                  ScrollView, 0x101a77a20, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4389050368.58>
+                                    Other, 0x101a77b40, {{0.0, -0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4451532944.59>
+                                      Other, 0x101a77c60, {{0.0, 0.0}, {402.0, 170.8}} <AX element pid: 14053, elementOrHash.elementID: 4451899392.63>
+                                      Other, 0x101a77d80, {{0.0, 726.2}, {402.0, 147.8}} <AX element pid: 14053, elementOrHash.elementID: 4358604032.64>
+                                    Other, 0x101a77ea0, {{0.0, -0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4451563088.60>
+                                      Other, 0x101a77fc0, {{0.0, 726.2}, {402.0, 147.8}} <AX element pid: 14053, elementOrHash.elementID: 4358617648.65>
+                                        Other, 0x101a780e0, {{0.0, 726.2}, {402.0, 147.8}} <AX element pid: 14053, elementOrHash.elementID: 4358604480.96>
+                                          Other, 0x101a78200, {{0.0, 726.2}, {402.0, 147.8}} <AX element pid: 14053, elementOrHash.elementID: 4358618208.163>
+                                        Other, 0x101a78320, {{0.0, 726.2}, {402.0, 147.8}} <AX element pid: 14053, elementOrHash.elementID: 4358600304.97>
+                                          Other, 0x101a78440, {{0.0, 726.2}, {402.0, 147.8}} <AX element pid: 14053, elementOrHash.elementID: 4358600944.164>
+                                          Other, 0x101a7a340, {{0.0, 726.2}, {402.0, 147.8}} <AX element pid: 14053, elementOrHash.elementID: 4359692784.165>
+                                        Image, 0x101a7a460, {{-120.0, 731.0}, {642.0, 286.0}}, identifier: 'AdditionalDimmingOverlay' <AX element pid: 14053, elementOrHash.elementID: 4358563088.98>
+                                    Other, 0x101a7a580, {{0.0, 173.3}, {402.0, 1728.7}} <AX element pid: 14053, elementOrHash.elementID: 4451595936.61>
+                                      StaticText, 0x101a7a6a0, {{317.7, 173.3}, {64.3, 17.7}}, label: 'مرحبًا Joe' <AX element pid: 14053, elementOrHash.elementID: 4868571440.66>
+                                      StaticText, 0x101a7a7c0, {{270.3, 215.0}, {78.7, 17.7}}, label: 'الموقع يعمل' <AX element pid: 14053, elementOrHash.elementID: 4358885328.67>
+                                      StaticText, 0x101a7a8e0, {{34.0, 216.8}, {33.3, 14.0}}, label: 'v2.4.2' <AX element pid: 14053, elementOrHash.elementID: 4358884208.68>
+                                      StaticText, 0x101a7aa00, {{309.0, 252.7}, {59.0, 16.3}}, label: 'الاشتراكات' <AX element pid: 14053, elementOrHash.elementID: 4358886336.69>
+                                      StaticText, 0x101a7ab20, {{242.0, 252.7}, {59.0, 16.3}}, label: 'تُفتح قريبًا' <AX element pid: 14053, elementOrHash.elementID: 4358886768.70>
+                                      StaticText, 0x101a7ac40, {{56.3, 275.0}, {311.7, 77.7}}, identifier: 'gateSentence', label: 'تُفتَح الاشتراكات يوم الجمعة الموافق 1 من الشهر القادم، في تمام الساعة 7:00 مساءً، لـ 20 شخص فقط' <AX element pid: 14053, elementOrHash.elementID: 4868573792.71>
+                                      StaticText, 0x101a7ad60, {{151.7, 362.7}, {215.3, 16.3}}, label: '‏⁨تُفتح⁩ ⁨الجمعة 1 كانون الثاني، 7:00 م⁩' <AX element pid: 14053, elementOrHash.elementID: 4868576000.72>
+                                      Button, 0x101a7ae80, {{206.0, 397.0}, {162.0, 46.0}}, identifier: 'quickGate', label: 'فتح الآن' <AX element pid: 14053, elementOrHash.elementID: 4868578640.73>
+                                        Image, 0x101a7afa0, {{310.0, 412.7}, {15.3, 15.0}}, identifier: 'lock.open.fill', label: 'فتح القفل' <AX element pid: 14053, elementOrHash.elementID: 4868577104.99>
+                                        StaticText, 0x101a58dd0, {{246.7, 410.5}, {78.7, 19.0}}, label: 'فتح الآن' <AX element pid: 14053, elementOrHash.elementID: 4868578208.100>
+                                      Button, 0x101a58ef0, {{34.0, 397.0}, {162.0, 46.0}}, identifier: 'heroGate', label: 'الموعد والنص' <AX element pid: 14053, elementOrHash.elementID: 4868580208.74>
+                                      Button, 0x101a59010, {{206.0, 471.0}, {180.0, 46.0}}, identifier: 'previewBtn', label: 'معاينة الموقع' <AX element pid: 14053, elementOrHash.elementID: 4868582672.75>
+                                        Image, 0x101a6a4f0, {{338.0, 487.0}, {9.0, 14.7}}, identifier: 'iphone', label: 'iphone' <AX element pid: 14053, elementOrHash.elementID: 4868580640.101>
+                                        StaticText, 0x101a6a610, {{242.2, 485.2}, {104.8, 17.7}}, label: 'معاينة الموقع' <AX element pid: 14053, elementOrHash.elementID: 4868581072.102>
+                                      Button, 0x101a6a730, {{16.0, 471.0}, {180.0, 46.0}}, label: 'فتح في Safari' <AX element pid: 14053, elementOrHash.elementID: 4868586000.76>
+                                        Image, 0x101a6a850, {{148.0, 487.3}, {14.0, 14.0}}, identifier: 'safari', label: 'سفاري' <AX element pid: 14053, elementOrHash.elementID: 4868584240.103>
+                                        StaticText, 0x101a6a970, {{16.0, 471.0}, {180.0, 46.0}}, label: 'فتح في Safari' <AX element pid: 14053, elementOrHash.elementID: 4868585568.104>
+                                      Other, 0x101a6aa90, {{16.0, 533.0}, {370.0, 254.0}} <AX element pid: 14053, elementOrHash.elementID: 4868603408.77>
+                                        Button, 0x101a6abb0, {{206.0, 533.0}, {180.0, 122.0}}, identifier: 'tile-gate', label: 'حالة الاشتراكات‏، تلقائية حسب الموعد' <AX element pid: 14053, elementOrHash.elementID: 4868591280.105>
+                                          Image, 0x101a6acd0, {{347.0, 556.0}, {14.0, 18.3}}, identifier: 'door.left.hand.open', label: 'door.left.hand.open' <AX element pid: 14053, elementOrHash.elementID: 4868587968.166>
+                                          StaticText, 0x101a6adf0, {{267.7, 603.7}, {104.3, 19.0}}, label: 'حالة الاشتراكات' <AX element pid: 14053, elementOrHash.elementID: 4868588400.167>
+                                          StaticText, 0x101a6af10, {{255.7, 624.7}, {116.3, 16.3}}, label: 'تلقائية حسب الموعد' <AX element pid: 14053, elementOrHash.elementID: 4868588832.168>
+                                        Button, 0x101a6b030, {{16.0, 533.0}, {180.0, 122.0}}, identifier: 'tile-offers', label: 'العروض‏، عرض واحد ظاهر' <AX element pid: 14053, elementOrHash.elementID: 4868597472.106>
+                                          Image, 0x101a6b150, {{157.0, 556.7}, {13.7, 16.7}}, identifier: 'percent', label: 'percent' <AX element pid: 14053, elementOrHash.elementID: 4868594160.169>
+                                          StaticText, 0x101a66e20, {{126.0, 603.7}, {56.0, 19.0}}, label: 'العروض' <AX element pid: 14053, elementOrHash.elementID: 4868594592.170>
+                                          StaticText, 0x101a66f40, {{85.7, 624.7}, {96.3, 16.3}}, label: 'عرض واحد ظاهر' <AX element pid: 14053, elementOrHash.elementID: 4868595024.171>
+                                        Button, 0x101a67060, {{206.0, 665.0}, {180.0, 122.0}}, identifier: 'tile-plans', label: 'الباقات والأسعار‏، 3 باقات ظاهرة' <AX element pid: 14053, elementOrHash.elementID: 4868602512.107>
+                                          Image, 0x101a6ba90, {{344.0, 687.0}, {20.0, 20.0}}, identifier: 'tag.fill', label: 'علامة' <AX element pid: 14053, elementOrHash.elementID: 4868599200.172>
+                                          StaticText, 0x101a6bbb0, {{264.0, 735.7}, {108.0, 19.0}}, label: 'الباقات والأسعار' <AX element pid: 14053, elementOrHash.elementID: 4868599632.173>
+                                          StaticText, 0x101a6bcd0, {{290.7, 756.7}, {81.3, 16.3}}, label: '3 باقات ظاهرة' <AX element pid: 14053, elementOrHash.elementID: 4868600064.174>
+                                        Button, 0x101a6bdf0, {{16.0, 665.0}, {180.0, 122.0}}, identifier: 'tile-occasions', label: 'المناسبات‏، رأس السنة الميلادية بعد 5 أيام' <AX element pid: 14053, elementOrHash.elementID: 4868607552.108>
+                                          Image, 0x101a6bf10, {{152.3, 686.0}, {23.0, 22.0}}, identifier: 'party.popper.fill', label: 'party.popper.fill' <AX element pid: 14053, elementOrHash.elementID: 4868604240.175>
+                                          StaticText, 0x101a6c030, {{113.0, 737.3}, {69.0, 19.0}}, label: 'المناسبات' <AX element pid: 14053, elementOrHash.elementID: 4868604672.176>
+                                          StaticText, 0x101a6c150, {{32.7, 758.3}, {149.3, 14.7}}, label: 'رأس السنة الميلادية بعد 5 أيام' <AX element pid: 14053, elementOrHash.elementID: 4868605104.177>
+                                      StaticText, 0x101a7e2e0, {{339.0, 809.0}, {41.0, 16.3}}, label: 'الأسعار' <AX element pid: 14053, elementOrHash.elementID: 4868598368.78>
+                                      Button, 0x101a7e400, {{16.0, 833.3}, {370.0, 60.3}}, identifier: 'row-باقة VIP', label: '‏باقة VIP‏، ‏التدريب الشخصي داخل القاعة' <AX element pid: 14053, elementOrHash.elementID: 4868612704.79>
+                                        Image, 0x101a7e520, {{344.3, 855.3}, {21.3, 16.7}}, identifier: 'crown.fill', label: 'crown.fill' <AX element pid: 14053, elementOrHash.elementID: 4868592640.109>
+                                        StaticText, 0x101a7e640, {{262.3, 844.3}, {63.7, 20.0}}, label: '‏باقة VIP' <AX element pid: 14053, elementOrHash.elementID: 4868593072.110>
+                                        StaticText, 0x101a7e760, {{157.0, 866.3}, {169.0, 16.3}}, label: '‏التدريب الشخصي داخل القاعة' <AX element pid: 14053, elementOrHash.elementID: 4868593504.111>
+                                        Image, 0x101a7e880, {{30.7, 857.7}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868609584.112>
+                                      Button, 0x101a7e9a0, {{16.0, 894.7}, {370.0, 60.3}}, identifier: 'row-العملة وشريط الاشتراك', label: '‏العملة وشريط الاشتراك‏، ‏الدينار والدولار والشريط السفلي' <AX element pid: 14053, elementOrHash.elementID: 4868619088.80>
+                                        Image, 0x101a59930, {{346.7, 916.7}, {16.7, 16.7}}, identifier: 'dollarsign.circle.fill', label: 'dollarsign.circle.fill' <AX element pid: 14053, elementOrHash.elementID: 4868614672.113>
+                                        StaticText, 0x101a59a50, {{160.3, 905.7}, {165.7, 20.0}}, label: '‏العملة وشريط الاشتراك' <AX element pid: 14053, elementOrHash.elementID: 4868615104.114>
+                                        StaticText, 0x101a59b70, {{149.0, 927.7}, {177.0, 16.3}}, label: '‏الدينار والدولار والشريط السفلي' <AX element pid: 14053, elementOrHash.elementID: 4868615536.115>
+                                        Image, 0x101a59c90, {{30.7, 919.0}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868615968.116>
+                                      StaticText, 0x101a59db0, {{330.7, 977.0}, {49.3, 16.3}}, label: 'المحتوى' <AX element pid: 14053, elementOrHash.elementID: 4868621056.81>
+                                      Button, 0x101a59ed0, {{16.0, 1001.3}, {370.0, 60.3}}, identifier: 'row-أقسام الصفحة الرئيسية', label: '‏أقسام الصفحة الرئيسية‏، ‏تعديل كل قسم أو إخفاؤه' <AX element pid: 14053, elementOrHash.elementID: 4868625904.82>
+                                        Image, 0x101a59ff0, {{345.3, 1021.7}, {19.7, 19.7}}, identifier: 'square.stack.3d.up.fill', label: '‏Hdr' <AX element pid: 14053, elementOrHash.elementID: 4868621488.117>
+                                        StaticText, 0x101a5a110, {{156.7, 1012.3}, {169.3, 20.0}}, label: '‏أقسام الصفحة الرئيسية' <AX element pid: 14053, elementOrHash.elementID: 4868621920.118>
+                                        StaticText, 0x101a5a230, {{186.3, 1034.3}, {139.7, 16.3}}, label: '‏تعديل كل قسم أو إخفاؤه' <AX element pid: 14053, elementOrHash.elementID: 4868622352.119>
+                                        Image, 0x101a5a350, {{30.7, 1025.7}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868622784.120>
+                                      Button, 0x101a5a470, {{16.0, 1062.7}, {370.0, 60.3}}, identifier: 'row-الأسئلة الشائعة', label: '‏الأسئلة الشائعة‏، ‏7 أسئلة' <AX element pid: 14053, elementOrHash.elementID: 4868632288.83>
+                                        Image, 0x101a78ab0, {{346.0, 1084.3}, {18.3, 17.3}}, identifier: 'questionmark.bubble.fill', label: 'questionmark.bubble.fill' <AX element pid: 14053, elementOrHash.elementID: 4868627872.121>
+                                        StaticText, 0x101a78bd0, {{217.7, 1073.7}, {108.3, 20.0}}, label: '‏الأسئلة الشائعة' <AX element pid: 14053, elementOrHash.elementID: 4868628304.122>
+                                        StaticText, 0x101a78cf0, {{283.0, 1095.7}, {43.0, 16.3}}, label: '‏7 أسئلة' <AX element pid: 14053, elementOrHash.elementID: 4868628736.123>
+                                        Image, 0x101a78e10, {{30.7, 1087.0}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868629168.124>
+                                      Button, 0x101a790f0, {{16.0, 1124.0}, {370.0, 60.3}}, identifier: 'row-الصفحات الإضافية', label: '‏الصفحات الإضافية‏، ‏من أنا، والشروط، والخصوصية' <AX element pid: 14053, elementOrHash.elementID: 4868638672.84>
+                                        Image, 0x101a79210, {{348.0, 1145.3}, {14.0, 17.7}}, identifier: 'doc.text.fill', label: 'مستند نص عادي' <AX element pid: 14053, elementOrHash.elementID: 4868634256.125>
+                                        StaticText, 0x101a79330, {{194.7, 1135.0}, {131.3, 20.0}}, label: '‏الصفحات الإضافية' <AX element pid: 14053, elementOrHash.elementID: 4868634688.126>
+                                        StaticText, 0x101a79450, {{157.7, 1157.0}, {168.3, 16.3}}, label: '‏من أنا، والشروط، والخصوصية' <AX element pid: 14053, elementOrHash.elementID: 4868635120.127>
+                                        Image, 0x101a79570, {{30.7, 1148.3}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868635552.128>
+                                      Button, 0x101a79690, {{16.0, 1185.3}, {370.0, 60.3}}, identifier: 'row-الروابط والتواصل', label: '‏الروابط والتواصل‏، ‏إنستغرام وواتساب والبريد' <AX element pid: 14053, elementOrHash.elementID: 4868645056.85>
+                                        Image, 0x101a797b0, {{345.7, 1206.3}, {18.7, 18.7}}, identifier: 'link', label: 'رابط' <AX element pid: 14053, elementOrHash.elementID: 4868640640.129>
+                                        StaticText, 0x101a798d0, {{205.3, 1196.3}, {120.7, 20.0}}, label: '‏الروابط والتواصل' <AX element pid: 14053, elementOrHash.elementID: 4868641072.130>
+                                        StaticText, 0x101a799f0, {{181.3, 1218.3}, {144.7, 16.3}}, label: '‏إنستغرام وواتساب والبريد' <AX element pid: 14053, elementOrHash.elementID: 4868641504.131>
+                                        Image, 0x101a79b10, {{30.7, 1209.7}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868641936.132>
+                                      Button, 0x101a79c30, {{16.0, 1246.7}, {370.0, 60.3}}, identifier: 'row-نصوص الموقع', label: '‏نصوص الموقع‏، ‏تعديل أي عبارة أو إخفاؤها' <AX element pid: 14053, elementOrHash.elementID: 4868651008.86>
+                                        Image, 0x101a62210, {{344.0, 1268.3}, {22.3, 17.3}}, identifier: 'character.cursor.ibeam', label: 'إدراج نص' <AX element pid: 14053, elementOrHash.elementID: 4868592176.133>
+                                        StaticText, 0x101a62330, {{219.3, 1257.7}, {106.7, 20.0}}, label: '‏نصوص الموقع' <AX element pid: 14053, elementOrHash.elementID: 4868647024.134>
+                                        StaticText, 0x101a62450, {{182.3, 1279.7}, {143.7, 16.3}}, label: '‏تعديل أي عبارة أو إخفاؤها' <AX element pid: 14053, elementOrHash.elementID: 4868647456.135>
+                                        Image, 0x101a62570, {{30.7, 1271.0}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868647888.136>
+                                      Button, 0x101a62690, {{16.0, 1308.0}, {370.0, 60.3}}, identifier: 'row-اللغات والترجمة', label: '‏اللغات والترجمة‏، ‏العربية والكردية والإنجليزية' <AX element pid: 14053, elementOrHash.elementID: 4868657392.87>
+                                        Image, 0x101a6f030, {{346.7, 1330.0}, {16.7, 16.7}}, identifier: 'globe', label: 'كرة أرضية' <AX element pid: 14053, elementOrHash.elementID: 4868652976.137>
+                                        StaticText, 0x101a6f150, {{213.7, 1319.0}, {112.3, 20.0}}, label: '‏اللغات والترجمة' <AX element pid: 14053, elementOrHash.elementID: 4868653408.138>
+                                        StaticText, 0x101a6f270, {{176.0, 1341.0}, {150.0, 16.3}}, label: '‏العربية والكردية والإنجليزية' <AX element pid: 14053, elementOrHash.elementID: 4868653840.139>
+                                        Image, 0x101a6f390, {{30.7, 1332.3}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868654272.140>
+                                      StaticText, 0x101a6f4b0, {{338.3, 1390.3}, {41.7, 16.3}}, label: 'المظهر' <AX element pid: 14053, elementOrHash.elementID: 4868659360.88>
+                                      Button, 0x101a6f5d0, {{16.0, 1414.7}, {370.0, 60.3}}, identifier: 'row-المظهر الافتراضي للزوار', label: '‏المظهر الافتراضي للزوار‏، ‏الوضع الداكن أو الفاتح واللون' <AX element pid: 14053, elementOrHash.elementID: 4868664208.89>
+                                        Image, 0x101a6f6f0, {{345.0, 1436.7}, {20.0, 16.7}}, identifier: 'paintpalette.fill', label: 'paintpalette.fill' <AX element pid: 14053, elementOrHash.elementID: 4868659792.141>
+                                        StaticText, 0x101a6f810, {{158.0, 1425.7}, {168.0, 20.0}}, label: '‏المظهر الافتراضي للزوار' <AX element pid: 14053, elementOrHash.elementID: 4868660224.142>
+                                        StaticText, 0x101a6f930, {{164.3, 1447.7}, {161.7, 16.3}}, label: '‏الوضع الداكن أو الفاتح واللون' <AX element pid: 14053, elementOrHash.elementID: 4868660656.143>
+                                        Image, 0x101a6fa50, {{30.7, 1439.0}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868661088.144>
+                                      Button, 0x101a6fb70, {{16.0, 1476.0}, {370.0, 60.3}}, identifier: 'row-الترحيب حسب الوقت', label: '‏الترحيب حسب الوقت‏، ‏عبارة وألوان تتغيّر بين الصباح والليل' <AX element pid: 14053, elementOrHash.elementID: 4868670592.90>
+                                        Image, 0x101a6fc90, {{344.7, 1499.7}, {20.7, 13.3}}, identifier: 'sun.horizon.fill', label: 'sun.horizon.fill' <AX element pid: 14053, elementOrHash.elementID: 4868666176.145>
+                                        StaticText, 0x101a6fdb0, {{174.7, 1487.0}, {151.3, 20.0}}, label: '‏الترحيب حسب الوقت' <AX element pid: 14053, elementOrHash.elementID: 4868666608.146>
+                                        StaticText, 0x101a6fed0, {{126.0, 1509.0}, {200.0, 16.3}}, label: '‏عبارة وألوان تتغيّر بين الصباح والليل' <AX element pid: 14053, elementOrHash.elementID: 4868667040.147>
+                                        Image, 0x101a6fff0, {{30.7, 1500.3}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868667472.148>
+                                      Button, 0x101b5fc10, {{16.0, 1537.3}, {370.0, 60.3}}, identifier: 'row-محركات البحث والحقوق', label: '‏محركات البحث والحقوق‏، ‏العنوان في Google وحقوق النشر' <AX element pid: 14053, elementOrHash.elementID: 4868676976.91>
+                                        Image, 0x101b841c0, {{347.0, 1559.7}, {16.0, 16.0}}, identifier: 'magnifyingglass', label: 'بحث' <AX element pid: 14053, elementOrHash.elementID: 4868672560.149>
+                                        StaticText, 0x101b4fa50, {{155.0, 1548.3}, {171.0, 20.0}}, label: '‏محركات البحث والحقوق' <AX element pid: 14053, elementOrHash.elementID: 4868672992.150>
+                                        StaticText, 0x101b5e990, {{137.0, 1570.3}, {189.0, 16.3}}, label: '‏العنوان في Google وحقوق النشر' <AX element pid: 14053, elementOrHash.elementID: 4868673424.151>
+                                        Image, 0x101b5b300, {{30.7, 1561.7}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868673856.152>
+                                      StaticText, 0x101b4dd40, {{277.3, 1619.7}, {102.7, 16.3}}, label: 'التشغيل والحماية' <AX element pid: 14053, elementOrHash.elementID: 4868678944.92>
+                                      Button, 0x101b57f70, {{16.0, 1644.0}, {370.0, 60.3}}, identifier: 'row-وضع الموقع', label: '‏وضع الموقع‏، ‏تشغيل، أو صيانة، أو إيقاف‏، يعمل' <AX element pid: 14053, elementOrHash.elementID: 4868684896.93>
+                                        Image, 0x101b50070, {{346.7, 1665.7}, {16.7, 17.3}}, identifier: 'power', label: 'الطاقة' <AX element pid: 14053, elementOrHash.elementID: 4868679376.153>
+                                        StaticText, 0x101b63b50, {{238.3, 1655.0}, {87.7, 20.0}}, label: '‏وضع الموقع' <AX element pid: 14053, elementOrHash.elementID: 4868679808.154>
+                                        StaticText, 0x101b54b40, {{177.7, 1677.0}, {148.3, 16.3}}, label: '‏تشغيل، أو صيانة، أو إيقاف' <AX element pid: 14053, elementOrHash.elementID: 4868680240.155>
+                                        StaticText, 0x101b54c60, {{61.7, 1666.7}, {28.7, 15.0}}, label: 'يعمل' <AX element pid: 14053, elementOrHash.elementID: 4868680672.156>
+                                        Image, 0x101b4e840, {{30.7, 1668.3}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868681104.157>
+                                      Button, 0x101b4e960, {{16.0, 1705.3}, {370.0, 76.7}}, identifier: 'row-حظر الدول والعناوين', label: '‏حظر الدول والعناوين‏، ‏منع الوصول من دول أو عناوين IP‏، غير مفعّل' <AX element pid: 14053, elementOrHash.elementID: 4868692384.94>
+                                        Image, 0x101b59060, {{348.3, 1735.7}, {13.7, 16.3}}, identifier: 'shield.lefthalf.filled', label: 'shield.lefthalf.filled' <AX element pid: 14053, elementOrHash.elementID: 4868686864.158>
+                                        StaticText, 0x101b59180, {{179.0, 1716.3}, {147.0, 20.0}}, label: '‏حظر الدول والعناوين' <AX element pid: 14053, elementOrHash.elementID: 4868687296.159>
+                                        StaticText, 0x101b7c320, {{193.0, 1738.3}, {133.0, 32.7}}, label: '‏منع الوصول من دول أو عناوين IP' <AX element pid: 14053, elementOrHash.elementID: 4868687728.160>
+                                        StaticText, 0x101b7c440, {{51.7, 1734.8}, {58.7, 17.7}}, label: 'غير مفعّل' <AX element pid: 14053, elementOrHash.elementID: 4868688160.161>
+                                        Image, 0x101b635e0, {{30.7, 1738.0}, {6.7, 11.7}}, identifier: 'chevron.left', label: 'الخلف' <AX element pid: 14053, elementOrHash.elementID: 4868688592.162>
+                                    Other, 0x101b63700, {{-24.0, 116.0}, {30.0, 675.0}}, label: 'شريط تمرير رأسي, ‏3 صفحات', value: ‏0‎%‎ <AX element pid: 14053, elementOrHash.elementID: 4451965888.62>
+                                      Other, 0x101baa4f0, {{3.0, 119.0}, {3.0, 294.7}} <AX element pid: 14053, elementOrHash.elementID: 4451966864.95>
+                                    Other, 0x101baa610, {{-24.0, 116.0}, {30.0, 675.0}}, label: 'شريط تمرير رأسي, ‏3 صفحات', value: ‏0‎%‎ <AX element pid: 14053, elementOrHash.elementID: 4451965888.62>
+                                      Other, 0x101be9e80, {{3.0, 119.0}, {3.0, 294.7}} <AX element pid: 14053, elementOrHash.elementID: 4451966864.95>
+                          Other, 0x101be9fa0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4451712176.37>
+                            Other, 0x101b7a250, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4451715376.48>
+              Other, 0x101b7a370, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 14053, elementOrHash.elementID: 4359018784.11>
+                Other, 0x101b59550, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14053, elementOrHash.elementID: 4359063744.13>
+                  TabBar, 0x101b59670, {{0.0, 791.0}, {402.0, 83.0}}, label: 'شريط علامات التبويب' <AX element pid: 14053, elementOrHash.elementID: 4359063104.16>
+                    Other, 0x101b6f020, {{21.0, 791.0}, {360.0, 62.0}} <AX element pid: 14053, elementOrHash.elementID: 4359064928.19>
+                      Other, 0x101b6f140, {{282.0, 795.0}, {95.0, 54.0}} <AX element pid: 14053, elementOrHash.elementID: 4359067712.22>
+                        Other, 0x101b75a40, {{282.0, 795.0}, {95.0, 54.0}} <AX element pid: 14053, elementOrHash.elementID: 4359070272.28>
+                          Other, 0x101b75b60, {{282.0, 795.0}, {95.0, 54.0}} <AX element pid: 14053, elementOrHash.elementID: 4359066784.38>
+                          Other, 0x101b70020, {{282.0, 795.0}, {95.0, 54.0}} <AX element pid: 14053, elementOrHash.elementID: 4359070688.39>
+                            Other, 0x101b70140, {{282.0, 795.0}, {95.0, 54.0}} <AX element pid: 14053, elementOrHash.elementID: 4359074160.49>
+                              Other, 0x101b7c7a0, {{282.0, 795.0}, {95.0, 54.0}} <AX element pid: 14053, elementOrHash.elementID: 4356454912.53>
+                                Other, 0x101b7c8c0, {{282.0, 795.0}, {95.0, 54.0}} <AX element pid: 14053, elementOrHash.elementID: 4356075840.57>
+                              Other, 0x101b7c9e0, {{282.0, 795.0}, {95.0, 54.0}} <AX element pid: 14053, elementOrHash.elementID: 4359071152.54>
+                            Other, 0x101b5f490, {{282.0, 795.0}, {95.0, 54.0}} <AX element pid: 14053, elementOrHash.elementID: 4359073744.50>
+                      Other, 0x101b5f5b0, {{21.0, 791.0}, {95.0, 54.0}} <AX element pid: 14053, elementOrHash.elementID: 4359120320.23>
+                      Other, 0x101b5f6d0, {{21.0, 791.0}, {360.0, 62.0}} <AX element pid: 14053, elementOrHash.elementID: 4359065344.24>
+                        Button, 0x101b5f7f0, {{282.0, 795.0}, {95.0, 54.0}}, identifier: 'house', label: 'الرئيسية', Selected <AX element pid: 14053, elementOrHash.elementID: 4388820480.29>
+                          Image, 0x101b568a0, {{313.0, 801.0}, {33.3, 28.0}}, identifier: 'house.fill', label: 'منزل' <AX element pid: 14053, elementOrHash.elementID: 4356479344.40>
+                        Button, 0x101b569c0, {{196.3, 795.0}, {95.0, 54.0}}, identifier: 'slider.horizontal.3', label: 'الإدارة' <AX element pid: 14053, elementOrHash.elementID: 4388829184.30>
+                          Image, 0x101b56ae0, {{229.3, 802.7}, {29.3, 24.0}}, identifier: 'slider.horizontal.3', label: 'تعديل' <AX element pid: 14053, elementOrHash.elementID: 4356121872.41>
+                        Button, 0x101b56c00, {{110.7, 795.0}, {95.0, 54.0}}, identifier: 'chart.bar', label: 'الإحصاءات' <AX element pid: 14053, elementOrHash.elementID: 4388862464.31>
+                          Image, 0x101b56d20, {{140.7, 802.3}, {35.0, 25.3}}, identifier: 'chart.bar.fill', label: 'مخطط عمودي' <AX element pid: 14053, elementOrHash.elementID: 4356561920.42>
+                        Button, 0x101b56e40, {{25.0, 795.0}, {95.0, 54.0}}, identifier: 'person.crop.circle', label: 'الحساب' <AX element pid: 14053, elementOrHash.elementID: 4388955136.32>
+                          Image, 0x101b75e80, {{59.0, 801.3}, {27.3, 27.3}}, identifier: 'person.crop.circle.fill', label: 'حساب' <AX element pid: 14053, elementOrHash.elementID: 4356590480.43>
+                Other, 0x101b75fa0, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 14053, elementOrHash.elementID: 4359058560.14>
+                  Other, 0x101b760c0, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 14053, elementOrHash.elementID: 4358870944.17>
+                    Other, 0x101b761e0, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 14053, elementOrHash.elementID: 4358871808.20>
+                      Other, 0x101b76300, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 14053, elementOrHash.elementID: 4358575744.25>
+                        Other, 0x101b76420, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 14053, elementOrHash.elementID: 4358546944.33>
+                          Other, 0x101b76540, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 14053, elementOrHash.elementID: 4358812144.44>
+                      Other, 0x101b7b720, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 14053, elementOrHash.elementID: 4358619376.26>
+                        Other, 0x101b7b840, {{0.0, 791.0}, {402.0, 83.0}} <AX element pid: 14053, elementOrHash.elementID: 4358669360.34>
