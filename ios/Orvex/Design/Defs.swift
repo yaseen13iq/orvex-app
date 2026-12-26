@@ -34,7 +34,7 @@ enum Defs {
                 F("seats.total", "إجمالي المقاعد", .number(nil)),
                 F("seats.taken", "المقاعد المحجوزة", .number(nil)),
             ]),
-            FormSection("العدّاد التنازلي", footer: "عدّاد يدوي يظهر في صندوق الاشتراك. للفتح التلقائي في موعد محدّد استخدم «جدولة الفتح والإغلاق».", [
+            FormSection("العدّاد التنازلي", footer: "عدّاد يدوي يظهر في صندوق الاشتراك. عند تفعيل الموعد التلقائي يستخدم الموقع عدّاد الموعد نفسه.", [
                 F("countdown.enabled", "إظهار العدّاد", .toggle),
                 F("countdown.at", "موعد انتهاء العدّاد", .date),
                 F("countdown.title", "العنوان فوق العدّاد"),
@@ -60,29 +60,8 @@ enum Defs {
                 F("summary", "الوصف المختصر", .long),
                 F("closing", "الجملة الختامية", .long),
             ]),
-        ], links: [FormLink(title: "العرض والخصم", sub: "شارة العرض والسعر قبل الخصم", icon: "percent", color: "orange") { .form("plan-offer", $0 + [.key("offer")]) }],
+        ], links: [FormLink(title: "العرض على هذه الباقة", sub: "أشهر مجانية، أو سعر أقل، أو هدية", icon: "percent", color: "orange") { .offer($0) }],
            lines: [("المزايا", "features", "إضافة ميزة")]))
-
-        add(FormDef(id: "plan-offer", title: "العرض والخصم", intro: "يظهر على بطاقة الباقة عند تفعيله.", sections: [
-            FormSection(nil, [F("enabled", "تفعيل العرض", .toggle)]),
-            FormSection("شكل العرض", showIf: "enabled", [
-                F("style", "طريقة العرض", .choice([("ribbon", "شريط مائل"), ("banner", "لافتة داخلية"), ("corner", "بطاقة في الزاوية"), ("glow", "توهّج حول البطاقة")])),
-                F("color", "اللون", .choice([("ember", "برتقالي"), ("brass", "نحاسي"), ("jade", "أخضر"), ("ocean", "أزرق"), ("violet", "بنفسجي")])),
-                F("badge", "نص الشارة", placeholder: "عرض خاص"),
-                F("headline", "عنوان العرض"),
-                F("note", "تفاصيل العرض", .long),
-                F("bonus", "هدية أو مدة إضافية"),
-            ]),
-            FormSection("السعر قبل الخصم", footer: "يظهر مشطوبًا بجانب السعر الحالي. اتركه صفرًا لإخفائه.", showIf: "enabled", [
-                F("oldPriceIQD", "السعر السابق بالدينار", .money("IQD")),
-                F("oldPriceUSD", "السعر السابق بالدولار", .money("USD")),
-                F("showPercent", "إظهار نسبة الخصم", .toggle),
-            ]),
-            FormSection("مدة العرض", showIf: "enabled", [
-                F("endsAt", "موعد انتهاء العرض", .date),
-                F("showEndsAt", "إظهار موعد الانتهاء للزائر", .toggle),
-            ]),
-        ]))
 
         add(FormDef(id: "vip", title: "باقة VIP", intro: "باقة التدريب الشخصي داخل القاعة.", sections: [
             FormSection("الأساسيات", [
@@ -138,6 +117,7 @@ enum Defs {
                 F("enabled", "ظاهر في الموقع", .toggle),
                 F("value", "الرقم", .number(nil)),
                 F("prefix", "رمز قبل الرقم", .plain, placeholder: "+"),
+                F("suffix", "كلمة بعد الرقم", placeholder: "ألف"),
                 F("label", "الوصف", placeholder: "متدرب"),
             ]),
         ]))
@@ -224,7 +204,7 @@ enum Defs {
             FormSection(nil, [
                 F("ui.theme", "الوضع", .choice([("dark", "داكن"), ("light", "فاتح")])),
                 F("ui.accent", "اللون الأساسي", .choice([("ember", "برتقالي"), ("brass", "نحاسي"), ("jade", "أخضر")])),
-                F("ui.lang", "اللغة", .choice([("ar", "العربية"), ("en", "الإنجليزية")])),
+                F("ui.lang", "اللغة", .choice([("ar", "العربية"), ("ku", "الكردية (سۆراني)"), ("en", "الإنجليزية")])),
                 F("ui.density", "التباعد", .choice([("comfortable", "مريح"), ("compact", "مضغوط")])),
                 F("ui.motion", "الحركة", .choice([("full", "كاملة"), ("reduced", "مخفّفة")])),
                 F("ui.showGrain", "ملمس الخلفية", .toggle),
@@ -249,7 +229,7 @@ enum Defs {
             FormLink(title: "عبارات الليل", icon: "moon.stars.fill", color: "indigo") { _ in .list("mood-list", P("mood", "list", "night")) },
         ]))
         add(FormDef(id: "mood-item", title: "عبارة ترحيب", bilingual: false, sections: [
-            FormSection(nil, [F("on", "مفعّلة", .toggle), F("ar", "بالعربية", .plain), F("en", "بالإنجليزية", .plain)]),
+            FormSection(nil, [F("on", "مفعّلة", .toggle), F("ar", "بالعربية", .plainRTL), F("ku", "بالكردية", .plainRTL, help: "اتركها فارغة لتبقى الترجمة الجاهزة."), F("en", "بالإنجليزية", .plain)]),
         ]))
         // —— التشغيل
         add(FormDef(id: "maintenance", title: "صفحة الصيانة", intro: "ما يراه الزائر عندما يكون الموقع في وضع الصيانة.", sections: [
@@ -285,11 +265,11 @@ enum Defs {
         func i18n(_ k: String) -> (JSON) -> String { { $0[k].text } }
         add(ListDef(id: "plans", title: "الباقات والأسعار", intro: "رتّب الباقات كما تريد ظهورها في الموقع.", itemForm: "plan", addLabel: "إضافة باقة",
                     template: ["id": "p", "months": 1, "enabled": false, "featured": false, "badge": .i18n(""), "title": .i18n("باقة جديدة", "New plan"), "duration": .i18n(""), "priceIQD": 0, "priceUSD": 0, "summary": .i18n(""), "features": [], "closing": .i18n(""),
-                               "offer": ["enabled": false, "style": "ribbon", "color": "ember", "badge": .i18n("عرض خاص", "Special offer"), "headline": .i18n(""), "note": .i18n(""), "oldPriceIQD": 0, "oldPriceUSD": 0, "showPercent": true, "bonus": .i18n(""), "endsAt": nil, "showEndsAt": false]],
+                               "offer": ["enabled": false, "kind": "", "freeMonths": 0, "style": "poster", "color": "ember", "hex": "#E0431F", "fx": "shine", "cardFx": "none", "tint": false, "speed": 100, "timer": false, "startsAt": nil, "badge": .i18n("عرض خاص", "Special offer"), "headline": .i18n(""), "note": .i18n(""), "oldPriceIQD": 0, "oldPriceUSD": 0, "showPercent": true, "bonus": .i18n(""), "endsAt": nil, "showEndsAt": false]],
                     itemTitle: { $0["title"].text },
                     itemSub: { p in (p["priceIQD"].double ?? 0) > 0 ? Fmt.money(p["priceIQD"].double) + " · " + Fmt.money(p["priceUSD"].double, "USD") + (p["offer"]["enabled"].isTrue ? " · عليها عرض" : "") : nil }))
         add(ListDef(id: "counters", title: "الأرقام", intro: "الأرقام البارزة أعلى الصفحة الرئيسية.", itemForm: "counter", addLabel: "إضافة رقم",
-                    template: ["id": "c", "enabled": true, "value": 0, "prefix": "+", "label": .i18n("")],
+                    template: ["id": "c", "enabled": true, "value": 0, "prefix": "+", "suffix": .i18n(""), "label": .i18n("")],
                     itemTitle: { ($0["prefix"].string ?? "") + Fmt.n($0["value"]) + " " + $0["label"].text }))
         add(ListDef(id: "goal-items", title: "الأهداف", itemForm: "goal", addLabel: "إضافة هدف", template: ["id": "g", "icon": "🎯", "name": .i18n(""), "body": .i18n("")],
                     itemTitle: { ($0["icon"].string ?? "") + " " + $0["name"].text }, itemSub: { $0["body"].text }, enabledKey: nil))
@@ -316,7 +296,7 @@ enum Defs {
 enum FieldNames {
     /// أين يقع كل نموذج داخل الإعدادات
     static let bases: [(String, String)] = [
-        ("gate", "gate-extra"), ("plans.*", "plan"), ("plans.*.offer", "plan-offer"), ("vip", "vip"), ("", "pricing"), ("", "intro"),
+        ("gate", "gate-extra"), ("plans.*", "plan"), ("vip", "vip"), ("", "pricing"), ("", "intro"),
         ("included", "included"), ("counters.*", "counter"), ("goals", "goals"), ("goals.items.*", "goal"), ("steps", "steps"), ("steps.items.*", "step"),
         ("compare", "compare"), ("compare.rows.*", "compare-row"), ("faq.*", "faq-item"), ("gym", "gym"), ("train", "train"), ("changelog", "changelog"),
         ("changelog.items.*", "changelog-item"), ("gallery", "gallery"), ("gallery.items.*", "gallery-item"), ("pages.about", "page-about"), ("pages.terms", "page-terms"),
@@ -329,7 +309,7 @@ enum FieldNames {
         "compare": "جدول المقارنة", "faq": "الأسئلة الشائعة", "gym": "القاعة", "train": "وضع التدريب", "changelog": "تحديثات المنصة", "gallery": "معرض النتائج",
         "pages": "الصفحات", "links": "الروابط", "seo": "محركات البحث", "legal": "الحقوق", "developer": "بطاقة المطوّر", "visitors": "عدّاد المتصفحين",
         "ui": "المظهر الافتراضي", "mood": "الترحيب حسب الوقت", "maintenance": "صفحة الصيانة", "offline": "صفحة الإيقاف", "notify": "رسائل بوت التذكير",
-        "geo": "الحظر", "app": "التحكم بالتطبيق", "texts": "نصوص الموقع", "modeBefore": "وضع الموقع",
+        "geo": "الحظر", "app": "التحكم بالتطبيق", "occasions": "المناسبات", "layout": "أقسام الصفحة", "texts": "نصوص الموقع", "modeBefore": "وضع الموقع",
     ]
     static func pattern(_ p: [Seg]) -> String { p.map { if case .index = $0 { return "*" }; return $0.description }.joined(separator: ".") }
 
@@ -337,7 +317,16 @@ enum FieldNames {
         let pt = pattern(p)
         if pt == "gate.state" { return "حالة الاشتراكات" }
         if pt == "gate.text" { return "نص حالة الاشتراكات" }
-        if pt.hasPrefix("gate.schedule") { return "جدولة الاشتراكات" }
+        if pt.hasPrefix("gate.schedule") { return "موعد الاشتراكات" }
+        if pt.hasPrefix("gate.smart") { return "جملة الاشتراكات" }
+        if pt == "gate.size" { return "حجم بطاقة الاشتراكات" }
+        if pt.hasPrefix("app.mods") { return "ما يظهر للمشرفين" }
+        if pt.hasPrefix("plans.*.offer") {
+            let t = p.count > 1 ? ConfigStore.shared.draft.at(Array(p.prefix(2)))["title"].ar : ""
+            return t.isEmpty ? "العرض" : "عرض «\(t)»"
+        }
+        if pt.hasPrefix("layout") { return "إظهار أقسام الصفحة" }
+        if pt.hasPrefix("occasions.list."), let id = p.dropFirst(2).first?.keyName { return "مناسبة «\(Occ.name(id))»" }
         if pt == "mode" { return "وضع الموقع" }
         if pt.hasPrefix("texts.") { return "نصوص الموقع" }
         if pt.hasPrefix("geo") { return "الحظر" }

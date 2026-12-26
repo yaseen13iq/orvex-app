@@ -13,6 +13,7 @@ enum FieldKind {
     case choice([(String, String)])
     case dynamicChoice(@MainActor () -> [(String, String)])
     case plain           // نص لا يُترجم (مثل معرّف أو رمز)
+    case plainRTL        // نص من لغة واحدة يُكتب من اليمين
 }
 
 struct Field {
@@ -40,12 +41,13 @@ struct FormSection {
 struct EditLangKey: EnvironmentKey { static let defaultValue = "ar" }
 extension EnvironmentValues { var editLang: String { get { self[EditLangKey.self] } set { self[EditLangKey.self] = newValue } } }
 
-/// مفتاح اختيار لغة النصوص أعلى الصفحة
+/// مفتاح اختيار لغة النصوص أعلى الصفحة (الكردية تعرض الترجمة الجاهزة إلى أن يُكتب غيرها)
 struct LangSwitch: View {
     @Binding var lang: String
     var body: some View {
         Picker("لغة النصوص", selection: $lang) {
-            Text("النصوص العربية").tag("ar")
+            Text("العربية").tag("ar")
+            Text("کوردی").tag("ku")
             Text("English").tag("en")
         }
         .pickerStyle(.segmented)
@@ -102,12 +104,22 @@ struct FieldView: View {
             ChoiceRow(title: field.label, help: field.help, options: opts, selection: Binding(get: { store.v(path).str }, set: { store.set(path, .string($0)) }))
         case .url, .plain:
             TextBlock(title: field.label, help: field.help, placeholder: field.placeholder ?? (isURL ? "https://" : ""), text: store.text(path), ltr: true, multiline: false, keyboard: isURL ? .URL : .default)
+        case .plainRTL:
+            TextBlock(title: field.label, help: field.help, placeholder: field.placeholder ?? "", text: store.text(path), multiline: true)
         case .long, .text:
             let v = store.v(path)
             let i18n = v.isI18n || v.isNull || v.isObject
-            TextBlock(title: field.label + (i18n && lang == "en" ? " (English)" : ""), help: field.help, placeholder: field.placeholder ?? "",
+            TextBlock(title: field.label + (i18n ? FieldView.suffix(lang) : ""), help: field.help, placeholder: i18n && lang != "ar" ? FieldView.hint(v, lang) : field.placeholder ?? "",
                       text: i18n ? store.text(path, lang: lang) : store.text(path), ltr: i18n && lang == "en", multiline: isLong)
         }
+    }
+    static func suffix(_ l: String) -> String { l == "en" ? " (English)" : l == "ku" ? " (کوردی)" : "" }
+    /// ما يظهر للزائر إذا بقيت الخانة فارغة
+    @MainActor static func hint(_ v: JSON, _ l: String) -> String {
+        let ar = v["ar"].string ?? ""
+        if ar.trimmingCharacters(in: .whitespaces).isEmpty { return "" }
+        if l == "ku" { let k = Kurdish.auto(ar); if !k.isEmpty { return k } }
+        return "بدون ترجمة: يظهر النص العربي"
     }
     var isURL: Bool { if case .url = field.kind { return true }; return false }
     var isLong: Bool { if case .long = field.kind { return true }; return false }
@@ -141,6 +153,32 @@ struct TextBlock: View {
             .padding(.horizontal, 12).padding(.vertical, 11)
             .background(C.fill, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             if let h = help { Text(h).font(.ox(12)).foregroundStyle(C.mute).lineSpacing(1) }
+        }
+        .padding(14)
+    }
+}
+
+/// خانة كلمة مرور: مخفية مع زر للإظهار
+struct SecretBlock: View {
+    var title: String
+    @Binding var text: String
+    var id = ""
+    var isNew = false
+    @State private var show = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            Text(title).font(.ox(13, .medium)).foregroundStyle(C.mute)
+            HStack(spacing: 8) {
+                Group { if show { TextField("", text: $text) } else { SecureField("", text: $text) } }
+                    .font(.ox(15.5)).textInputAutocapitalization(.never).autocorrectionDisabled()
+                    .textContentType(isNew ? .newPassword : .password)
+                    .environment(\.layoutDirection, .leftToRight)
+                    .accessibilityIdentifier(id)
+                Button { show.toggle() } label: { Image(systemName: show ? "eye.slash" : "eye").foregroundStyle(C.mute) }
+                    .buttonStyle(.plain).accessibilityLabel(show ? "إخفاء كلمة المرور" : "إظهار كلمة المرور")
+            }
+            .padding(.horizontal, 12).padding(.vertical, 11)
+            .background(C.fill, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .padding(14)
     }
@@ -297,6 +335,8 @@ enum AnyHashableRoute: Hashable {
     case form(String, [Seg])
     case list(String, [Seg])
     case screen(String)
+    /// عرض الباقة الموجودة في هذا المسار
+    case offer([Seg])
 }
 
 
@@ -397,7 +437,7 @@ struct StringListEditor: View {
             ForEach(items.indices, id: \.self) { i in
                 HStack(alignment: .top, spacing: 8) {
                     Text(Fmt.n(i + 1) + ".").font(.ox(13)).foregroundStyle(C.mute).padding(.top, 12)
-                    TextField("", text: binding(i), axis: .vertical).lineLimit(1...6).font(.ox(15))
+                    TextField(lang == "ar" ? "" : FieldView.hint(store.v(path + [.index(i)]), lang), text: binding(i), axis: .vertical).lineLimit(1...6).font(.ox(15))
                         .environment(\.layoutDirection, lang == "en" ? .leftToRight : .rightToLeft)
                         .padding(.vertical, 10)
                     Button { var a = items; a.remove(at: i); store.set(path, .array(a)); store.structural(path) } label: {

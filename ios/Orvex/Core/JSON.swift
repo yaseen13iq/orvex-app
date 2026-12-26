@@ -34,10 +34,10 @@ public enum JSON: Hashable {
     public var isNull: Bool { if case .null = self { return true }; return false }
     public var isObject: Bool { object != nil }
     public var isArray: Bool { array != nil }
-    /// نص ثنائي اللغة {ar, en}
+    /// نص متعدد اللغات {ar, en, ku}
     public var isI18n: Bool {
         guard let o = object, !o.keys.isEmpty else { return false }
-        return o.keys.allSatisfy { $0 == "ar" || $0 == "en" }
+        return o.keys.allSatisfy { $0 == "ar" || $0 == "en" || $0 == "ku" }
     }
     public var ar: String { self["ar"].string ?? self["en"].string ?? (string ?? "") }
     public var text: String { isI18n ? ar : str }

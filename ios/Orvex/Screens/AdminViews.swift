@@ -1,17 +1,12 @@
 import SwiftUI
 
 // MARK: - تبويب «الإدارة»
+/// المنتظرون ثم الفريق ثم التطبيق والنظام، والسجل في آخر الصفحة للمسؤول الرئيسي
 struct AdminView: View {
     @EnvironmentObject var session: Session
-    @State private var askLogout = false
     var body: some View {
         let s = session.status
-        Page(title: "الإدارة", intro: "المنتظرون، والفريق، وسجل كل ما تغيّر.", id: "admin") {
-            Spacer().frame(height: 6)
-            Card {
-                NavRow(value: "settings", title: session.name, sub: "@\(session.me["username"].str) · \(session.isOwner ? "المسؤول الرئيسي" : "مشرف")", icon: "person.fill", color: "graphite")
-                NavRow(value: "inbox", title: "الإشعارات", sub: "تنبيهات الفريق والتحديثات", icon: "bell.fill", color: "red", pill: session.unread > 0 ? (Fmt.n(session.unread), "bad") : nil)
-            }
+        Page(title: "الإدارة", id: "admin") {
             if session.canAny(["waitlist.view", "waitlist.cast", "notify"]) {
                 SectionTitle("المنتظرون والتذكير")
                 Card {
@@ -21,37 +16,34 @@ struct AdminView: View {
                     if session.can("notify") { NavRow(value: "bot", title: "رسائل بوت التذكير", sub: "نصوص البوت وأزراره", icon: "text.bubble.fill", color: "indigo") }
                 }
             }
-            if session.isOwner || session.canAny(["history.view", "log.view", "monitor"]) {
-                SectionTitle("الفريق والسجل")
+            if session.canAny(["monitor", "app.notify"]) {
+                SectionTitle("الفريق")
                 Card {
-                    if session.isOwner || session.can("monitor") { NavRow(value: "users", title: "المشرفون والصلاحيات", sub: "الحسابات، ومن المتصل الآن", icon: "person.2.badge.gearshape.fill", color: "purple") }
-                    if session.can("history.view") { NavRow(value: "history", title: "سجل التعديلات", sub: "من غيّر ماذا ومتى، مع التراجع", icon: "clock.arrow.circlepath", color: "amber") }
-                    if session.can("log.view") { NavRow(value: "log", title: "سجل الدخول والنشاط", sub: "عمليات الدخول وكل الإجراءات", icon: "list.bullet.rectangle.portrait.fill", color: "steel") }
+                    if session.can("monitor") { NavRow(value: "users", title: session.isOwner ? "المشرفون والصلاحيات" : "المتصلون الآن", sub: session.isOwner ? "الحسابات، ومن المتصل الآن" : "من يستخدم التطبيق من الفريق", icon: "person.2.badge.gearshape.fill", color: "purple") }
+                    if session.isOwner { NavRow(value: "mods", title: "ما يظهر للمشرفين", sub: "تحكّم بالأقسام التي يرونها", icon: "eye.fill", color: "pink") }
                     if session.can("app.notify") { NavRow(value: "notify-send", title: "إرسال إشعار للفريق", sub: "يظهر داخل تطبيق المشرفين", icon: "megaphone.fill", color: "orange") }
                 }
             }
-            if session.canAny(["files.view", "app.updates", "app.control"]) {
-                SectionTitle("الملفات والتطبيق")
+            if session.canAny(["files.view", "app.updates", "app.control", "system"]) {
+                SectionTitle("التطبيق والنظام")
                 Card {
-                    if session.can("files.view") { NavRow(value: "files", title: "الملفات", sub: "رفع الصور والملفات والحصول على روابطها", icon: "folder.fill", color: "teal") }
-                    if session.can("app.updates") { NavRow(value: "app-updates", title: "تحديثات التطبيق", sub: "نشر إصدار جديد للمشرفين", icon: "arrow.down.app.fill", color: "graphite", trailing: Bundle.main.version) }
-                    if session.can("app.control") { NavRow(value: "app-control", title: "التحكم بالتطبيق", sub: "إيقاف التطبيق ومظهره الافتراضي", icon: "switch.2", color: "red") }
+                    if session.can("app.updates") { NavRow(value: "app-updates", title: "تحديثات التطبيق", sub: "نشر نسخة جديدة للمشرفين", icon: "arrow.down.app.fill", color: "graphite", trailing: session.app["update"]["version"].string) }
+                    if session.can("app.control") { NavRow(value: "app-control", title: "التحكم بالتطبيق", sub: "إيقافه للمشرفين ومظهره الافتراضي", icon: "switch.2", color: "red") }
+                    if session.can("files.view") { NavRow(value: "files", title: "الملفات", sub: "رفع الصور والملفات ونسخ روابطها", icon: "folder.fill", color: "teal") }
+                    if session.can("system") { NavRow(value: "system", title: "حالة النظام", sub: "الخدمات والنسخ الاحتياطي", icon: "server.rack", color: "steel") }
                 }
             }
-            SectionTitle("النظام والحساب")
-            Card {
-                if session.can("system") { NavRow(value: "system", title: "حالة النظام", sub: "الخدمات، والبوتات، والنسخ الاحتياطي", icon: "server.rack", color: "steel") }
-                NavRow(value: "settings", title: "الإعدادات", sub: "المظهر، وكلمة المرور، والأجهزة", icon: "gearshape.fill", color: "graphite")
-                NavRow(value: "about", title: "حول التطبيق", icon: "info.circle.fill", color: "blue")
+            if session.canAny(["history.view", "log.view"]) {
+                SectionTitle("السجل")
+                Card {
+                    if session.can("history.view") { NavRow(value: "history", title: "سجل التعديلات", sub: "من غيّر ماذا ومتى، مع التراجع", icon: "clock.arrow.circlepath", color: "amber") }
+                    if session.can("log.view") { NavRow(value: "log", title: "سجل الدخول والنشاط", sub: "عمليات الدخول وكل الإجراءات", icon: "list.bullet.rectangle.portrait.fill", color: "steel") }
+                }
+                if session.isOwner { SectionFooter("السجل ظاهر لك وحدك، ما لم تفتحه للمشرفين من «ما يظهر للمشرفين».") }
             }
-            Spacer().frame(height: 18)
-            Card { ActionRow(title: "تسجيل الخروج", icon: "rectangle.portrait.and.arrow.right", tone: "bad") { askLogout = true } }
         }
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { NavigationLink(value: "search") { Image(systemName: "magnifyingglass") }.accessibilityLabel("البحث") } }
-        .refreshable { await session.refreshStatus() }
-        .confirmationDialog("تسجيل الخروج من التطبيق؟", isPresented: $askLogout, titleVisibility: .visible) {
-            Button("تسجيل الخروج", role: .destructive) { Task { await session.logout() } }
-        }
+        .toolbar { if session.shows("home.search") { ToolbarItem(placement: .topBarTrailing) { NavigationLink(value: "search") { Image(systemName: "magnifyingglass") }.accessibilityLabel("البحث") } } }
+        .refreshable { await session.refreshBoot(); await session.refreshStatus() }
     }
 }
 

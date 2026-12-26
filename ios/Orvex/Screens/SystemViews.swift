@@ -127,72 +127,6 @@ struct FileRow: View {
     }
 }
 
-// MARK: - تحديثات التطبيق
-struct AppUpdatesView: View {
-    @EnvironmentObject var session: Session
-    @ObservedObject var store = ConfigStore.shared
-    @StateObject private var files = Remote("/files?kind=app")
-    @StateObject private var up = Uploader()
-    @State private var fileId = ""
-    @State private var version = ""
-    @State private var build = ""
-    @State private var notes = ""
-    @State private var mandatory = false
-    @State private var importing = false
-    var current: JSON { store.v(P("app", "update")) }
-    var apps: [JSON] { files.data["items"].arr.filter { $0["name"].str.lowercased().hasSuffix(".ipa") } }
-    var body: some View {
-        Page(title: "تحديثات التطبيق", intro: "انشر إصدارًا جديدًا، فتظهر للمشرفين بطاقة التحديث عند فتح التطبيق.", id: "app-updates") {
-            SectionTitle("الحالة")
-            Card {
-                InfoRow(title: "الإصدار المثبّت لديك", value: "\(Bundle.main.version) (بناء \(Fmt.n(Bundle.main.build)))")
-                if (current["build"].int ?? 0) > 0 {
-                    InfoRow(title: "آخر إصدار منشور", value: "\(current["version"].str) (بناء \(Fmt.n(current["build"])))", tone: "ok")
-                    InfoRow(title: "نُشر", value: "\(current["by"].str) · \(Fmt.ago(current["at"].date))")
-                    ActionRow(title: "سحب التحديث المنشور", icon: "xmark.circle", tone: "bad") { await clear() }
-                } else {
-                    InfoRow(title: "آخر إصدار منشور", value: "لا يوجد")
-                }
-            }
-            SectionTitle("١. ملف التحديث")
-            Card {
-                ActionRow(title: "رفع ملف IPA", icon: "square.and.arrow.up") { importing = true }
-                ForEach(up.jobs) { j in UploadRow(j: j) }
-                if !apps.isEmpty {
-                    ChoiceRow(title: "الملف", options: [("", "اختر ملفًا")] + apps.map { ($0["id"].str, $0["name"].str) }, selection: $fileId)
-                }
-            }
-            SectionFooter("نزّل ملف IPA الجديد، ثم ارفعه هنا. يُحفظ في «الملفات» بالرابط المباشر.")
-            SectionTitle("٢. التفاصيل")
-            Card {
-                TextBlock(title: "رقم الإصدار", placeholder: "2.1.0", text: $version, ltr: true, keyboard: .decimalPad)
-                TextBlock(title: "رقم البناء", placeholder: "3", text: $build, ltr: true, keyboard: .numberPad)
-                TextBlock(title: "ما الجديد (كل ميزة في سطر)", text: $notes, multiline: true)
-                ToggleRow(title: "تحديث إلزامي", sub: "لا يستطيع المشرف إغلاق البطاقة قبل التحديث", isOn: $mandatory)
-            }
-            SectionFooter("يجب أن يكون رقم البناء أكبر من رقم البناء المثبّت حتى تظهر البطاقة.")
-            Spacer().frame(height: 16)
-            PrimaryButton(title: "نشر التحديث", icon: "paperplane.fill", disabled: fileId.isEmpty || version.isEmpty || (Int(build) ?? 0) < 1) { await publish() }
-        }
-        .task {
-            up.onDone = { f in Task { await files.load(); fileId = f["id"].str } }
-            await files.load()
-            if build.isEmpty { build = String(max(Bundle.main.build, current["build"].int ?? 0) + 1) }
-        }
-        .fileImporter(isPresented: $importing, allowedContentTypes: [.item]) { res in if case .success(let u) = res { Task { await up.upload(url: u) } } }
-    }
-    func publish() async {
-        do {
-            try await API.shared.post("/app/update", ["fileId": .string(fileId), "version": .string(version), "build": .number(Double(Int(build) ?? 0)), "notes": .string(notes), "mandatory": .bool(mandatory)])
-            Toasts.shared.show("نُشر التحديث وأُرسل إشعار للفريق.")
-            await store.load(force: true); await session.boot()
-        } catch { Toasts.shared.error(error) }
-    }
-    func clear() async {
-        do { try await API.shared.post("/app/update/clear"); Toasts.shared.show("سُحب التحديث."); await store.load(force: true) } catch { Toasts.shared.error(error) }
-    }
-}
-
 // MARK: - التحكم بالتطبيق
 struct AppControlView: View {
     @ObservedObject var store = ConfigStore.shared
@@ -247,7 +181,6 @@ struct SystemView: View {
                         InfoRow(title: "تخزين الإعدادات (KV)", value: d["kv"].isTrue ? "يعمل" : "لا يستجيب", tone: d["kv"].isTrue ? "ok" : "bad")
                         InfoRow(title: "قاعدة البيانات (D1)", value: d["d1"].isTrue ? "تعمل" : "لا تستجيب", tone: d["d1"].isTrue ? "ok" : "bad")
                         InfoRow(title: "المهمة المجدولة (Cron)", value: session.status["cron"].date.map { "آخر تشغيل " + Fmt.ago($0) } ?? "غير مفعّلة", tone: session.status["cron"].isNull ? "warn" : "ok")
-                        InfoRow(title: "بوت التحكم", value: d["bots"]["control"]["ok"].isTrue ? "مربوط" : "غير مربوط", tone: d["bots"]["control"]["ok"].isTrue ? "ok" : "warn")
                         InfoRow(title: "بوت التذكير", value: d["bots"]["notify"].isNull ? "—" : d["bots"]["notify"]["ok"].isTrue ? "مربوط" : "غير مربوط", tone: d["bots"]["notify"]["ok"].isTrue ? "ok" : "warn")
                     }
                     if session.status["cron"].isNull {
@@ -265,7 +198,7 @@ struct SystemView: View {
                         SectionTitle("الصيانة")
                         Card {
                             ActionRow(title: "تنزيل نسخة احتياطية", icon: "arrow.down.doc") { do { share = ShareItem(url: try await API.shared.download(API.shared.url("/system/backup"))) } catch { Toasts.shared.error(error) } }
-                            ActionRow(title: "إعادة ربط بوتات التيليجرام", icon: "link") { do { try await API.shared.post("/system/webhooks"); Toasts.shared.show("أُعيد ربط البوتات."); await r.load() } catch { Toasts.shared.error(error) } }
+                            ActionRow(title: "إعادة ربط بوت التذكير", icon: "link") { do { try await API.shared.post("/system/webhooks"); Toasts.shared.show("أُعيد ربط بوت التذكير."); await r.load() } catch { Toasts.shared.error(error) } }
                         }
                         SectionFooter("يحتفظ الخادم أيضًا بنسخة احتياطية يومية تلقائيًا.")
                     }
@@ -285,121 +218,5 @@ struct SystemView: View {
         .task { await r.load(); await errs.load(); await session.refreshStatus() }
         .refreshable { await r.load(); await errs.load() }
         .sheet(item: $share) { s in ShareSheet(items: [s.url]) }
-    }
-}
-
-// MARK: - الإعدادات
-struct SettingsView: View {
-    @EnvironmentObject var session: Session
-    @ObservedObject var prefs = Prefs.shared
-    @StateObject private var ses = Remote("/me/sessions")
-    @State private var icon = UIApplication.shared.alternateIconName ?? "AppIcon"
-    @State private var cur = ""
-    @State private var next = ""
-    static let icons: [(String, String)] = [("AppIcon", "الافتراضية"), ("IconObsidian", "أسود"), ("IconWhite", "أبيض"), ("IconSilver", "فضي"), ("IconSteel", "رمادي"), ("IconClassic", "كلاسيكية"), ("IconMist", "ضبابية"), ("IconOutline", "خطوط"), ("IconBlueprint", "مخطط")]
-    var body: some View {
-        Page(title: "الإعدادات", intro: "حسابك ومظهر التطبيق على هذا الجهاز.", id: "settings") {
-            SectionTitle("الحساب")
-            Card {
-                InfoRow(title: "الاسم", value: session.name)
-                InfoRow(title: "اسم المستخدم", value: "@" + session.me["username"].str)
-                InfoRow(title: "الدور", value: session.isOwner ? "المسؤول الرئيسي" : "مشرف")
-            }
-            SectionTitle("تحديثات التطبيق")
-            Card {
-                InfoRow(title: "نسختك الحالية", value: "\(Bundle.main.version) · بناء \(Fmt.n(Bundle.main.build))")
-                if let u = session.availableUpdate {
-                    InfoRow(title: "التحديث المتاح", value: "\(u["version"].str) · بناء \(Fmt.n(u["build"]))")
-                }
-                ActionRow(title: "التحقق من التحديثات", icon: "arrow.triangle.2.circlepath") {
-                    if let u = await session.checkForUpdate() { session.pendingUpdate = u }
-                    else { Toasts.shared.show("أنت تستخدم أحدث نسخة من التطبيق.") }
-                }
-                .accessibilityIdentifier("checkUpdate")
-            }
-            SectionTitle("المظهر")
-            if prefs.locked {
-                Note(text: "حدّد المسؤول الرئيسي مظهر التطبيق، ولا يمكن تغييره من هنا.", tone: "info", icon: "lock.fill")
-            } else {
-                Card(padded: true) {
-                    Picker("المظهر", selection: $prefs.appearance) { Text("تلقائي").tag("system"); Text("فاتح").tag("light"); Text("داكن").tag("dark") }
-                        .pickerStyle(.segmented).accessibilityIdentifier("appearance")
-                }
-            }
-            Spacer().frame(height: 10)
-            Card {
-                ToggleRow(title: "الأرقام الإنجليزية (123)", sub: "عند الإيقاف تظهر الأرقام العربية (١٢٣)", isOn: $prefs.westernDigits)
-                ToggleRow(title: "الاهتزاز عند اللمس", isOn: $prefs.haptics)
-            }
-            SectionTitle("أيقونة التطبيق")
-            Card(padded: true) {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 66), spacing: 12)], spacing: 14) {
-                    ForEach(SettingsView.icons.indices, id: \.self) { i in
-                        let ic = SettingsView.icons[i], on = icon == ic.0
-                        Button { setIcon(ic.0) } label: {
-                            VStack(spacing: 6) {
-                                Image(ic.0 + "Preview").resizable().scaledToFit().frame(width: 58, height: 58)
-                                    .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
-                                    .overlay(RoundedRectangle(cornerRadius: 13, style: .continuous).stroke(on ? C.info : C.line, lineWidth: on ? 2.5 : 1))
-                                Text(ic.1).font(.ox(11, on ? .semibold : .regular)).foregroundStyle(on ? C.ink : C.mute)
-                            }
-                        }.buttonStyle(.plain)
-                    }
-                }
-            }
-            SectionTitle("تغيير كلمة المرور")
-            Card {
-                TextBlock(title: "كلمة المرور الحالية", text: $cur, ltr: true)
-                TextBlock(title: "كلمة المرور الجديدة (8 أحرف على الأقل)", text: $next, ltr: true)
-                ActionRow(title: "تغيير كلمة المرور", icon: "key.fill") { await changePw() }
-            }
-            SectionFooter("عند تغييرها يُسجَّل الخروج من أجهزتك الأخرى.")
-            SectionTitle("أجهزتك", trailing: Fmt.n(ses.data["sessions"].arr.count))
-            Card {
-                ForEach(Array(ses.data["sessions"].arr.enumerated()), id: \.offset) { _, s in
-                    InfoRow(title: (s["client"].str == "app" ? "التطبيق" : "المتصفح") + (s["current"].isTrue ? " (هذا الجهاز)" : "") + " · " + flag(s["country"].str), value: Fmt.ago(s["last_seen"].date))
-                }
-                ActionRow(title: "تسجيل الخروج من الأجهزة الأخرى", icon: "iphone.slash", tone: "warn") {
-                    _ = try? await API.shared.post("/me/sessions/revoke", ["all": true]); await ses.load(); Toasts.shared.show("سُجّل الخروج من الأجهزة الأخرى.")
-                }
-            }
-        }
-        .task { await ses.load() }
-    }
-    func setIcon(_ name: String) {
-        guard UIApplication.shared.supportsAlternateIcons else { return }
-        UIApplication.shared.setAlternateIconName(name == "AppIcon" ? nil : name) { err in
-            Task { @MainActor in if err == nil { icon = name } else { Toasts.shared.show("تعذّر تغيير الأيقونة.", "bad") } }
-        }
-    }
-    func changePw() async {
-        guard next.count >= 8 else { Toasts.shared.show("كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل.", "warn"); return }
-        do { try await API.shared.post("/me/password", ["current": .string(cur), "next": .string(next)]); cur = ""; next = ""; Toasts.shared.show("تغيّرت كلمة المرور."); await ses.load() }
-        catch { Toasts.shared.error(error) }
-    }
-}
-
-// MARK: - حول التطبيق
-struct AboutView: View {
-    var body: some View {
-        Page(title: "حول التطبيق", id: "about") {
-            VStack(spacing: 14) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Color(hex: 0x0B0C0E)).frame(width: 104, height: 104)
-                    OrvexSymbol(size: 58, color: .white)
-                }.padding(.top, 20)
-                OrvexWordmark(height: 16)
-                Text("POWERING POSSIBILITIES").font(.num(10, .medium)).tracking(3).foregroundStyle(C.mute)
-            }.frame(maxWidth: .infinity)
-            Spacer().frame(height: 22)
-            Card {
-                InfoRow(title: "الإصدار", value: "\(Bundle.main.version) (بناء \(Fmt.n(Bundle.main.build)))")
-                InfoRow(title: "الخادم", value: API.shared.base.replacingOccurrences(of: "https://", with: ""))
-            }
-            VStack(spacing: 5) {
-                Text("تصميم وتطوير ياسين محمد").font(.ox(15, .semibold)).foregroundStyle(C.ink)
-                Text("ORVEX © " + String(Calendar.current.component(.year, from: Date()))).font(.num(11, .medium)).foregroundStyle(C.mute)
-            }.frame(maxWidth: .infinity).padding(.top, 26)
-        }
     }
 }

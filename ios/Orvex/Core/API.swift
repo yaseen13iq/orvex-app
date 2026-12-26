@@ -46,24 +46,43 @@ final class API {
     @discardableResult
     func post(_ path: String, _ body: JSON = [:]) async throws -> JSON { try await send("POST", path, body: body) }
 
+    /// يعيد قراءة الرمز المحفوظ (قد لا يكون متاحًا لحظة تشغيل الجهاز)
+    func reloadToken() { if token == nil, let t = Vault.get("token") { token = t } }
+
     /// يرسل الطلب، وإذا طلب الخادم تأكيدًا يسأل المستخدم ثم يعيد المحاولة
-    func send(_ method: String, _ path: String, body: JSON?, raw: Data? = nil, retried: Bool = false) async throws -> JSON {
+    func send(_ method: String, _ path: String, body: JSON?, raw: Data? = nil, retried: Bool = false, attempt: Int = 0) async throws -> JSON {
+        let used = token
         var r = URLRequest(url: url(path))
         r.httpMethod = method
-        if let t = token { r.setValue("Bearer " + t, forHTTPHeaderField: "Authorization") }
+        if let t = used { r.setValue("Bearer " + t, forHTTPHeaderField: "Authorization") }
         if let b = body { r.setValue("application/json", forHTTPHeaderField: "Content-Type"); r.httpBody = JSONCodec.encode(b) }
         if let d = raw { r.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type"); r.httpBody = d }
         let data: Data, resp: URLResponse
         do { (data, resp) = try await session.data(for: r) } catch {
-            if (error as NSError).code == NSURLErrorCancelled { throw CancellationError() }
+            let code = (error as NSError).code
+            if code == NSURLErrorCancelled { throw CancellationError() }
+            // انقطاع لحظي: إعادة محاولة واحدة لطلبات القراءة
+            if method == "GET", attempt == 0, code != NSURLErrorNotConnectedToInternet {
+                try await Task.sleep(nanoseconds: 700_000_000)
+                return try await send(method, path, body: body, raw: raw, retried: retried, attempt: 1)
+            }
             throw APIError(status: 0, message: "تعذّر الاتصال بالخادم. تحقّق من اتصال الإنترنت ثم أعد المحاولة.")
         }
         let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
         let j = (try? JSONCodec.parse(data)) ?? .null
         if (200..<300).contains(status), j["ok"].bool != false { return j }
+        if attempt == 0, method == "GET", [500, 502, 503, 504, 520, 522, 524].contains(status) {
+            try await Task.sleep(nanoseconds: 900_000_000)
+            return try await send(method, path, body: body, raw: raw, retried: retried, attempt: 1)
+        }
         let msg = j["error"].string ?? "حدث خطأ في الخادم (\(status))."
-        if status == 401, j["auth"].isTrue {
-            await MainActor.run { NotificationCenter.default.post(name: .orvexUnauthorized, object: nil) }
+        if status == 401, j["auth"].isTrue, let t = used {
+            // لا يُسجَّل الخروج من أول رفض: يُعاد الطلب مرة للتأكد (الطلب المرفوض لم يُنفَّذ)
+            if attempt == 0 {
+                try await Task.sleep(nanoseconds: 1_200_000_000)
+                return try await send(method, path, body: body, raw: raw, retried: retried, attempt: 1)
+            }
+            if token == t { await MainActor.run { NotificationCenter.default.post(name: .orvexUnauthorized, object: msg) } }
         }
         if status == 423, j["killed"].isTrue {
             await MainActor.run { NotificationCenter.default.post(name: .orvexKilled, object: msg) }
@@ -97,7 +116,7 @@ final class API {
 
     func download(_ url: URL) async throws -> URL {
         var r = URLRequest(url: url)
-        if let t = token { r.setValue("Bearer " + t, forHTTPHeaderField: "Authorization") }
+        if let t = token, url.host == URL(string: base)?.host { r.setValue("Bearer " + t, forHTTPHeaderField: "Authorization") }
         let (tmp, resp) = try await session.download(for: r)
         guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw APIError(status: (resp as? HTTPURLResponse)?.statusCode ?? 0, message: "تعذّر تنزيل الملف.") }
         let name = (resp as? HTTPURLResponse)?.suggestedFilename ?? url.lastPathComponent

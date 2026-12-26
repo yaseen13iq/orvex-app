@@ -9,7 +9,11 @@ final class ConfigStore: ObservableObject {
     @Published var ui: JSON = .null
     @Published var meta: JSON = .null
     @Published var rev = 0
+    /// قاموس الترجمة الكردية الجاهزة
+    @Published var ku: JSON = .null
     @Published private(set) var ops: [String: Op] = [:]
+    /// يزداد مع كل تعديل، لتحديث المعاينات
+    @Published private(set) var stamp = 0
     @Published var loading = false
     @Published var saving = false
     @Published var loadedAt: Date?
@@ -28,7 +32,22 @@ final class ConfigStore: ObservableObject {
             apply(r)
             meta = r["meta"]
             loadedAt = Date()
-        } catch { Toasts.shared.error(error) }
+            LocalCache.save("config", ["cfg": r["cfg"], "ui": r["ui"], "rev": r["rev"], "meta": r["meta"]])
+        } catch { if !loaded { Toasts.shared.error(error) } }
+        if ku.isNull, let k = try? await API.shared.get("/ku") { ku = k }
+    }
+    /// آخر إعدادات محفوظة على الجهاز (تُعرض فورًا ثم تُحدَّث)
+    func restore() {
+        guard !loaded, let c = LocalCache.load("config"), c["cfg"].isObject else { return }
+        meta = c["meta"]; apply(c)
+    }
+    /// التعديلات غير المحفوظة بصيغة الخادم (للمعاينة)
+    var opsJSON: JSON {
+        .array(ops.values.map { op in
+            var o: JSON = ["p": .array(op.path.map(\.json))]
+            if let v = op.value { o["v"] = v } else { o["del"] = true }
+            return o
+        })
     }
     func apply(_ r: JSON) {
         if r["cfg"].isObject { cfg = r["cfg"] }
@@ -40,6 +59,7 @@ final class ConfigStore: ObservableObject {
         var d = cfg
         for op in ops.values { d.set(op.path, op.value) }
         draft = d
+        stamp += 1
     }
 
     // MARK: القراءة والكتابة
@@ -49,6 +69,7 @@ final class ConfigStore: ObservableObject {
         touch(p)
     }
     func touch(_ p: [Seg]) {
+        stamp += 1
         if let hit = ops.first(where: { !$0.value.del && $0.value.path.count < p.count && Array(p.prefix($0.value.path.count)) == $0.value.path }) {
             ops[hit.key] = Op(path: hit.value.path, value: draft.at(hit.value.path))
             return
@@ -114,6 +135,21 @@ final class ConfigStore: ObservableObject {
             return false
         }
     }
+    /// حفظ فوري لتعديلات محددة فقط، دون لمس التعديلات الأخرى غير المحفوظة
+    @discardableResult
+    func direct(_ changes: [([Seg], JSON)], what: String, done: String? = nil) async -> Bool {
+        guard !saving else { return false }
+        saving = true
+        defer { saving = false }
+        do {
+            let r = try await API.shared.post("/config/patch", ["ops": .array(changes.map { ["p": .array($0.0.map(\.json)), "v": $0.1] }), "what": .string(what)])
+            for c in changes { ops[pathKey(c.0)] = nil }
+            apply(r)
+            Toasts.shared.show(done ?? "حُفظ التعديل ونُشر في الموقع.")
+            await Session.shared.refreshStatus()
+            return true
+        } catch { Toasts.shared.error(error); return false }
+    }
     /// حفظ فوري لتعديلات محددة
     func quick(_ changes: [([Seg], JSON?)], what: String) async {
         for (p, v) in changes { set(p, v) }
@@ -135,13 +171,14 @@ final class ConfigStore: ObservableObject {
         if s.isOwner { return true }
         guard let k = p.first?.keyName else { return false }
         if ["admins", "audit", "rev", "updatedAt", "updatedBy", "v", "stats"].contains(k) { return false }
+        if k == "app", p.dropFirst().first?.keyName == "mods" { return false }
         if k == "mode" || k == "modeBefore" { return s.can("mode.maintenance") || s.can("mode.offline") }
         var need: String
         if k == "gate", let k2 = p.dropFirst().first?.keyName, k2 == "state" || k2 == "text" { need = "gate.state" }
         else if k == "gate", p.dropFirst().first?.keyName == "schedule" { need = "gate.schedule" }
         else if k == "app", p.dropFirst().first?.keyName == "update" { need = "app.updates" }
         else {
-            let map = ["gate": "gate", "maintenance": "mode.maintenance", "offline": "mode.offline", "design": "design", "themes": "themes", "geo": "geo", "app": "app.control", "plans": "plans", "vip": "plans", "currency": "plans", "bar": "plans", "texts": "texts", "mood": "mood", "train": "train", "ui": "look", "visitors": "look", "notify": "notify"]
+            let map = ["gate": "gate", "maintenance": "mode.maintenance", "offline": "mode.offline", "design": "design", "themes": "themes", "geo": "geo", "app": "app.control", "plans": "plans", "vip": "plans", "currency": "plans", "bar": "plans", "texts": "texts", "mood": "mood", "train": "train", "ui": "look", "visitors": "look", "notify": "notify", "layout": "look", "occasions": "themes"]
             need = map[k] ?? "content"
         }
         if s.can(need) { return true }
@@ -162,6 +199,7 @@ final class ConfigStore: ObservableObject {
         }, set: { nv in
             if let l = lang {
                 var j = self.v(p); if !j.isObject { j = ["ar": "", "en": ""] }
+                if l == "ku", nv.isEmpty { if var o = j.object { o.remove("ku"); self.set(p, .object(o)) }; return }
                 j[l] = .string(nv); self.set(p, j)
             } else { self.set(p, .string(nv)) }
         })

@@ -24,7 +24,7 @@ struct OrvexApp: App {
                 .onOpenURL { url in if let h = url.host { Router.shared.open(h) } }
         }
         .onChange(of: phase) { _, p in
-            if p == .active, session.phase == .ready { Task { await session.refreshStatus(); await ConfigStore.shared.load() } }
+            if p == .active { Task { await session.resume() } }
         }
     }
 }
@@ -51,29 +51,46 @@ final class Router: ObservableObject {
     static let shared = Router()
     @Published var tab = "home"
     @Published var homePath = NavigationPath()
-    @Published var sitePath = NavigationPath()
-    @Published var statsPath = NavigationPath()
     @Published var adminPath = NavigationPath()
+    @Published var statsPath = NavigationPath()
+    @Published var accountPath = NavigationPath()
 
-    static let siteScreens: Set<String> = ["gate", "schedule", "plans", "pricing", "content", "sections", "faq", "pages", "links", "mode", "geo", "look", "mood", "texts", "seo"]
     static let statsScreens: Set<String> = ["live", "speed"]
+    static let adminScreens: Set<String> = ["waitlist", "cast", "casts", "bot", "users", "mods", "notify-send", "files", "app-updates", "app-control", "system", "history", "log"]
+    static let accountScreens: Set<String> = ["inbox", "display", "security", "about"]
 
-    /// يفتح صفحة بالاسم (يستخدم للروابط والاختبارات)
+    /// عند تسجيل الخروج: كل التبويبات ترجع إلى بدايتها
+    func reset() {
+        tab = "home"
+        homePath = NavigationPath(); adminPath = NavigationPath(); statsPath = NavigationPath(); accountPath = NavigationPath()
+    }
+
+    /// يفتح صفحة بالاسم (يستخدم للروابط والإشعارات والاختبارات)
     func open(_ dest: String) {
-        if dest == "home" { tab = "home"; homePath = NavigationPath(); return }
-        if dest == "site" { tab = "site"; sitePath = NavigationPath(); return }
-        if dest == "stats" { tab = "stats"; statsPath = NavigationPath(); return }
-        if dest == "admin" { tab = "admin"; adminPath = NavigationPath(); return }
-        if dest == "update" { if let u = Session.shared.app["update"].object { Session.shared.pendingUpdate = .object(u) }; return }
-        if dest.hasPrefix("form:"), let id = dest.split(separator: ":").last {
-            tab = "site"; sitePath = NavigationPath(); sitePath.append(AnyHashableRoute.form(String(id), formBase(String(id)))); return
+        switch dest {
+        case "home", "site": tab = "home"; homePath = NavigationPath(); return
+        case "stats": tab = "stats"; statsPath = NavigationPath(); return
+        case "admin": tab = "admin"; adminPath = NavigationPath(); return
+        case "account", "settings": tab = "account"; accountPath = NavigationPath(); return
+        case "update": if let u = Session.shared.availableUpdate { Session.shared.pendingUpdate = u }; return
+        case "schedule": open("gate"); return
+        default: break
         }
-        if dest.hasPrefix("list:"), let id = dest.split(separator: ":").last {
-            tab = "site"; sitePath = NavigationPath(); sitePath.append(AnyHashableRoute.list(String(id), listBase(String(id)))); return
+        if dest.hasPrefix("form:"), let id = dest.split(separator: ":").last.map(String.init) {
+            let r = AnyHashableRoute.form(id, formBase(id))
+            if id == "bot" { tab = "admin"; adminPath = NavigationPath([r]) } else { tab = "home"; homePath = NavigationPath([r]) }
+            return
         }
-        if Router.siteScreens.contains(dest) { tab = "site"; sitePath = NavigationPath(); sitePath.append(dest); return }
-        if Router.statsScreens.contains(dest) { tab = "stats"; statsPath = NavigationPath(); statsPath.append(dest); return }
-        tab = "admin"; adminPath = NavigationPath(); adminPath.append(dest)
+        if dest.hasPrefix("list:"), let id = dest.split(separator: ":").last.map(String.init) {
+            tab = "home"; homePath = NavigationPath([AnyHashableRoute.list(id, listBase(id))]); return
+        }
+        if dest.hasPrefix("occ:"), let id = dest.split(separator: ":").last.map(String.init) {
+            tab = "home"; homePath = NavigationPath([OccRoute(id: id)]); return
+        }
+        if Router.statsScreens.contains(dest) { tab = "stats"; statsPath = NavigationPath([dest]); return }
+        if Router.adminScreens.contains(dest) { tab = "admin"; adminPath = NavigationPath([dest]); return }
+        if Router.accountScreens.contains(dest) { tab = "account"; accountPath = NavigationPath([dest]); return }
+        tab = "home"; homePath = NavigationPath([dest])
     }
     func formBase(_ id: String) -> [Seg] {
         switch id {

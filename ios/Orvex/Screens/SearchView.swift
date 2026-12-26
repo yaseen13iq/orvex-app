@@ -10,9 +10,13 @@ struct SearchView: View {
 
     struct Entry { let route: AnyHashableRoute; let title: String; let icon: String; let words: String; let perms: [String] }
     static let entries: [Entry] = [
-        Entry(route: .screen("gate"), title: "حالة الاشتراكات", icon: "door.left.hand.open", words: "فتح اغلاق مغلقة مفتوحة قريبا اكتمل", perms: ["gate", "gate.state"]),
-        Entry(route: .screen("schedule"), title: "جدولة الفتح والإغلاق", icon: "calendar.badge.clock", words: "موعد تلقائي جدولة", perms: ["gate.schedule"]),
-        Entry(route: .screen("plans"), title: "الباقات والأسعار", icon: "tag.fill", words: "سعر باقة عرض خصم دينار دولار", perms: ["plans"]),
+        Entry(route: .screen("gate"), title: "حالة الاشتراكات", icon: "door.left.hand.open", words: "فتح اغلاق مغلقة مفتوحة قريبا اكتمل موعد تلقائي جدولة عداد حجم", perms: ["gate", "gate.state", "gate.schedule"]),
+        Entry(route: .form("gate-extra", P("gate")), title: "أزرار صندوق الاشتراك", icon: "rectangle.and.hand.point.up.left.fill", words: "زر اشتراك تذكير مقاعد عداد", perms: ["gate"]),
+        Entry(route: .screen("offers"), title: "العروض", icon: "percent", words: "عرض خصم شهر مجاني هدية تخفيض", perms: ["plans"]),
+        Entry(route: .screen("occasions"), title: "المناسبات", icon: "party.popper.fill", words: "عيد رمضان ميلاد راس السنة نوروز زينة ثلج تهنئة", perms: ["themes"]),
+        Entry(route: .screen("langs"), title: "اللغات والترجمة", icon: "globe", words: "كردي كردية انكليزي عربي ترجمة لغة", perms: ["content", "look", "texts"]),
+        Entry(route: .screen("preview"), title: "معاينة الموقع", icon: "iphone", words: "عرض شكل", perms: []),
+        Entry(route: .screen("plans"), title: "الباقات والأسعار", icon: "tag.fill", words: "سعر باقة دينار دولار", perms: ["plans"]),
         Entry(route: .form("vip", P("vip")), title: "باقة VIP", icon: "crown.fill", words: "vip نخبة شخصي قاعة", perms: ["plans"]),
         Entry(route: .screen("pricing"), title: "العملة وشريط الاشتراك", icon: "dollarsign.circle.fill", words: "عملة صرف شريط", perms: ["plans"]),
         Entry(route: .screen("sections"), title: "أقسام الصفحة الرئيسية", icon: "square.stack.3d.up.fill", words: "قسم اخفاء اظهار اهداف خطوات مقارنة ارقام", perms: ["content", "look"]),
@@ -31,14 +35,17 @@ struct SearchView: View {
         Entry(route: .screen("cast"), title: "إرسال تذكير", icon: "paperplane.fill", words: "ارسال تذكير رسالة جماعية", perms: ["waitlist.cast"]),
         Entry(route: .screen("bot"), title: "رسائل بوت التذكير", icon: "text.bubble.fill", words: "بوت رسالة ترحيب", perms: ["notify"]),
         Entry(route: .screen("users"), title: "المشرفون والصلاحيات", icon: "person.2.badge.gearshape.fill", words: "مشرف صلاحية حساب", perms: ["__owner"]),
+        Entry(route: .screen("mods"), title: "ما يظهر للمشرفين", icon: "eye.fill", words: "اخفاء صلاحيات مشرف يشوف", perms: ["__owner"]),
+        Entry(route: .screen("app-control"), title: "التحكم بالتطبيق", icon: "switch.2", words: "ايقاف تطبيق مظهر", perms: ["app.control"]),
         Entry(route: .screen("history"), title: "سجل التعديلات", icon: "clock.arrow.circlepath", words: "تراجع نسخة استعادة", perms: ["history.view"]),
         Entry(route: .screen("log"), title: "سجل الدخول والنشاط", icon: "list.bullet.rectangle.portrait.fill", words: "دخول نشاط", perms: ["log.view"]),
         Entry(route: .screen("files"), title: "الملفات", icon: "folder.fill", words: "رفع صورة ملف فيديو", perms: ["files.view"]),
         Entry(route: .screen("app-updates"), title: "تحديثات التطبيق", icon: "arrow.down.app.fill", words: "تحديث ipa اصدار", perms: ["app.updates"]),
         Entry(route: .screen("system"), title: "حالة النظام", icon: "server.rack", words: "نظام بوت نسخة احتياطية cron", perms: ["system"]),
-        Entry(route: .screen("settings"), title: "الإعدادات", icon: "gearshape.fill", words: "مظهر داكن كلمة مرور ايقونة", perms: []),
+        Entry(route: .screen("display"), title: "المظهر والأيقونة", icon: "paintbrush.fill", words: "داكن فاتح ارقام اهتزاز ايقونة", perms: []),
+        Entry(route: .screen("security"), title: "كلمة المرور والأجهزة", icon: "lock.fill", words: "كلمة مرور جهاز خروج", perms: []),
     ]
-    func allowed(_ e: Entry) -> Bool { e.perms.isEmpty || (e.perms == ["__owner"] ? session.isOwner : session.canAny(e.perms)) }
+    func allowed(_ e: Entry) -> Bool { if e.route == .screen("preview") { return session.shows("home.preview") }; return e.perms.isEmpty || (e.perms == ["__owner"] ? session.isOwner : session.canAny(e.perms)) }
     var screens: [Entry] {
         let n = TextsView.norm(q)
         return SearchView.entries.filter(allowed).filter { n.isEmpty || TextsView.norm($0.title + " " + $0.words).contains(n) }
@@ -93,7 +100,9 @@ struct SearchView: View {
     /// يحدّد صفحة التحرير المناسبة لمسار في الإعدادات
     static func route(for p: [Seg]) -> AnyHashableRoute {
         let k = p.first?.keyName ?? ""
-        if k == "gate" { return .screen(p.dropFirst().first?.keyName == "text" ? "gate" : "gate") }
+        if k == "gate" { return ["text", "state", "schedule", "smart", "size"].contains(p.dropFirst().first?.keyName ?? "") ? .screen("gate") : .form("gate-extra", P("gate")) }
+        if k == "occasions" { return .screen("occasions") }
+        if k == "plans", p.count > 2, p[2].keyName == "offer" { return .offer(Array(p.prefix(2))) }
         if k == "texts" { return .screen("texts") }
         let pt = FieldNames.pattern(p)
         var best: (Int, String, Int)? = nil

@@ -18,6 +18,9 @@ struct LoginView: View {
                 OrvexWordmark(height: 15).padding(.top, 16)
                 Text("لوحة إدارة iraqfit.com").font(.ox(15)).foregroundStyle(C.mute).padding(.top, 12)
 
+                if let why = session.signedOut {
+                    Note(text: why, tone: "warn", icon: "info.circle.fill").padding(.horizontal, 2).padding(.top, 22).accessibilityIdentifier("signedOut")
+                }
                 VStack(spacing: 12) {
                     field(icon: "person", placeholder: "اسم المستخدم", text: $username, secure: false, tag: 0)
                         .textContentType(.username)
@@ -35,7 +38,7 @@ struct LoginView: View {
                 }
                 .padding(20)
                 .background(C.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-                .padding(.horizontal, 18).padding(.top, 34)
+                .padding(.horizontal, 18).padding(.top, session.signedOut == nil ? 34 : 14)
 
                 Button { showServer.toggle() } label: {
                     Label("عنوان الخادم", systemImage: "server.rack").font(.ox(13)).foregroundStyle(C.mute)

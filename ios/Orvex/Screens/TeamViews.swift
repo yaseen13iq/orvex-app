@@ -10,12 +10,12 @@ enum PermCatalog {
             Perm(k: "monitor", n: "معرفة المتصلين من الفريق", s: false), Perm(k: "files.view", n: "عرض الملفات", s: false), Perm(k: "system", n: "حالة النظام", s: false),
         ]),
         ("الاشتراكات والأسعار", [
-            Perm(k: "gate.state", n: "تغيير حالة الاشتراكات", s: false), Perm(k: "gate.schedule", n: "جدولة الفتح والإغلاق", s: false),
-            Perm(k: "gate", n: "أزرار صندوق الاشتراك والعدّاد", s: false), Perm(k: "plans", n: "تعديل الباقات والأسعار", s: false),
+            Perm(k: "gate.state", n: "تغيير حالة الاشتراكات", s: false), Perm(k: "gate.schedule", n: "موعد الفتح والإغلاق", s: false),
+            Perm(k: "gate", n: "جملة الاشتراكات وحجمها وأزرارها", s: false), Perm(k: "plans", n: "الباقات والأسعار والعروض", s: false),
         ]),
         ("المحتوى", [
             Perm(k: "content", n: "تعديل المحتوى والصفحات", s: false), Perm(k: "texts", n: "تعديل نصوص الموقع", s: false), Perm(k: "mood", n: "الترحيب حسب الوقت", s: false),
-            Perm(k: "train", n: "وضع التدريب", s: false), Perm(k: "look", n: "المظهر وإظهار الأقسام", s: false),
+            Perm(k: "train", n: "وضع التدريب", s: false), Perm(k: "look", n: "المظهر وإظهار الأقسام", s: false), Perm(k: "themes", n: "المناسبات", s: false),
         ]),
         ("التشغيل والحماية", [
             Perm(k: "mode.maintenance", n: "تفعيل وضع الصيانة", s: true), Perm(k: "mode.offline", n: "إيقاف الموقع", s: true), Perm(k: "geo", n: "حظر الدول والعناوين", s: true),
@@ -30,10 +30,10 @@ enum PermCatalog {
         ]),
     ]
     static let presets: [(String, String, Set<String>)] = [
-        ("viewer", "مشاهدة فقط", ["stats", "live", "speed", "waitlist.view", "history.view"]),
-        ("editor", "محرّر محتوى", ["stats", "live", "plans", "content", "texts", "mood", "train", "look", "history.view", "files.view", "files.upload"]),
-        ("subs", "مدير اشتراكات", ["stats", "live", "gate.state", "gate.schedule", "gate", "waitlist.view", "waitlist.cast", "notify", "history.view"]),
-        ("assistant", "مساعد كامل", ["stats", "live", "speed", "waitlist.view", "history.view", "log.view", "files.view", "gate.state", "gate.schedule", "gate", "mode.maintenance", "plans", "content", "texts", "mood", "train", "look", "notify", "waitlist.cast", "files.upload", "app.customize", "history.undo"]),
+        ("viewer", "مشاهدة فقط", ["stats", "live", "speed", "waitlist.view"]),
+        ("editor", "محرّر محتوى", ["stats", "live", "plans", "content", "texts", "mood", "train", "look", "themes", "files.view", "files.upload"]),
+        ("subs", "مدير اشتراكات", ["stats", "live", "gate.state", "gate.schedule", "gate", "waitlist.view", "waitlist.cast", "notify"]),
+        ("assistant", "مساعد كامل", ["stats", "live", "speed", "waitlist.view", "files.view", "gate.state", "gate.schedule", "gate", "mode.maintenance", "plans", "content", "texts", "mood", "train", "look", "themes", "notify", "waitlist.cast", "files.upload", "app.customize"]),
     ]
     static func name(_ k: String) -> String { groups.flatMap(\.1).first { $0.k == k }?.n ?? k }
     static func describe(_ perms: Set<String>) -> String {
@@ -48,7 +48,11 @@ struct UsersView: View {
     @StateObject private var r = Remote("/users")
     @StateObject private var mon = Remote("/monitor")
     var body: some View {
-        Page(title: "المشرفون والصلاحيات", intro: "أضف مشرفين، وحدّد ما يستطيع كل منهم فعله. ما لا يملك المشرف صلاحيته يختفي من تطبيقه كليًا.", id: "users") {
+        Page(title: session.isOwner ? "المشرفون والصلاحيات" : "المتصلون الآن", intro: session.isOwner ? "أضف مشرفين، وحدّد ما يستطيع كل منهم فعله. ما لا يملك المشرف صلاحيته يختفي من تطبيقه كليًا." : nil, id: "users") {
+            if session.isOwner {
+                Spacer().frame(height: 8)
+                Card { NavRow(value: "mods", title: "ما يظهر للمشرفين", sub: "إخفاء قسم عن الجميع، أو إعطاؤه لمشرف محدّد", icon: "eye.fill", color: "pink") }
+            }
             if session.can("monitor") && mon.loaded {
                 SectionTitle("المتصلون الآن", trailing: "يُحدَّث كل 15 ثانية")
                 Card {
@@ -101,7 +105,7 @@ extension Notification.Name { static let orvexUsersChanged = Notification.Name("
 /// أسماء الصفحات في سجل المتصلين
 @MainActor
 enum ScreenNames {
-    static let map: [String: String] = ["home": "الرئيسية", "site": "الموقع", "gate": "حالة الاشتراكات", "schedule": "الجدولة", "plans": "الباقات", "sections": "أقسام الصفحة", "faq": "الأسئلة", "pages": "الصفحات", "links": "الروابط", "texts": "نصوص الموقع", "look": "المظهر", "mood": "الترحيب", "seo": "محركات البحث", "mode": "وضع الموقع", "geo": "الحظر", "stats": "الإحصاءات", "live": "المتصفحون الآن", "speed": "السرعة", "admin": "الإدارة", "waitlist": "المنتظرون", "cast": "إرسال تذكير", "casts": "الرسائل المرسلة", "users": "المشرفون", "history": "سجل التعديلات", "log": "سجل النشاط", "files": "الملفات", "app-updates": "تحديثات التطبيق", "app-control": "التحكم بالتطبيق", "system": "حالة النظام", "inbox": "الإشعارات", "notify-send": "إرسال إشعار", "settings": "الإعدادات", "about": "حول التطبيق", "search": "البحث", "overview": "الرئيسية"]
+    static let map: [String: String] = ["home": "الرئيسية", "site": "الموقع", "gate": "حالة الاشتراكات", "schedule": "الجدولة", "plans": "الباقات", "sections": "أقسام الصفحة", "faq": "الأسئلة", "pages": "الصفحات", "links": "الروابط", "texts": "نصوص الموقع", "look": "المظهر", "mood": "الترحيب", "seo": "محركات البحث", "mode": "وضع الموقع", "geo": "الحظر", "stats": "الإحصاءات", "live": "المتصفحون الآن", "speed": "السرعة", "admin": "الإدارة", "waitlist": "المنتظرون", "cast": "إرسال تذكير", "casts": "الرسائل المرسلة", "users": "المشرفون", "history": "سجل التعديلات", "log": "سجل النشاط", "files": "الملفات", "app-updates": "تحديثات التطبيق", "app-control": "التحكم بالتطبيق", "system": "حالة النظام", "inbox": "الإشعارات", "notify-send": "إرسال إشعار", "settings": "الإعدادات", "account": "الحساب", "display": "المظهر", "security": "كلمة المرور", "offers": "العروض", "occasions": "المناسبات", "langs": "اللغات", "mods": "ما يظهر للمشرفين", "preview": "معاينة الموقع", "about": "حول التطبيق", "search": "البحث", "overview": "الرئيسية"]
     static func name(_ p: String) -> String { map[p] ?? (Defs.forms[p]?.title ?? (p.isEmpty ? "—" : p)) }
 }
 
@@ -136,7 +140,7 @@ struct UserEditView: View {
             Card {
                 TextBlock(title: "الاسم الظاهر", text: $name)
                 TextBlock(title: "اسم المستخدم (بالإنجليزية)", placeholder: "sara", text: $username, ltr: true).disabled(isOwnerAcc || !isNew)
-                if isNew { TextBlock(title: "كلمة المرور (8 أحرف على الأقل)", text: $password, ltr: true) }
+                if isNew { SecretBlock(title: "كلمة المرور (8 أحرف على الأقل)", text: $password, id: "newUserPw", isNew: true) }
                 if !isOwnerAcc { TextBlock(title: "ملاحظة خاصة بك", text: $note, multiline: true) }
             }
             if !isOwnerAcc {
@@ -199,14 +203,14 @@ struct UserEditView: View {
                 Card {
                     if sessions.isEmpty { Text("لا توجد أجهزة مسجّلة.").font(.ox(14)).foregroundStyle(C.mute).padding(16) }
                     ForEach(Array(sessions.enumerated()), id: \.offset) { _, s in
-                        InfoRow(title: (s["client"].str == "app" ? "التطبيق" : "المتصفح") + " · " + flag(s["country"].str) + " " + s["ip"].str, value: Fmt.ago(s["last_seen"].date))
+                        DeviceRow(s: s)
                     }
                     ActionRow(title: "تسجيل خروجه من كل الأجهزة", icon: "iphone.slash", tone: "warn") { await act("/revoke", [:], "سُجّل خروجه من كل الأجهزة."); await loadSessions() }
                 }
                 if !isOwnerAcc {
                     SectionTitle("كلمة المرور")
                     Card {
-                        TextBlock(title: "كلمة مرور جديدة", text: $newPw, ltr: true)
+                        SecretBlock(title: "كلمة مرور جديدة", text: $newPw, isNew: true)
                         ActionRow(title: "تغيير كلمة المرور", icon: "key.fill") {
                             guard newPw.count >= 8 else { Toasts.shared.show("كلمة المرور يجب أن تكون 8 أحرف على الأقل.", "warn"); return }
                             await act("/password", ["password": .string(newPw)], "تغيّرت كلمة المرور."); newPw = ""
