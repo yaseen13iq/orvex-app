@@ -501,9 +501,9 @@ struct LogRow: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: info.1).font(.system(size: 14, weight: .medium)).foregroundStyle(bad ? C.bad : C.ink2).frame(width: 30, height: 30).background(bad ? C.toneBG("bad") : C.fill, in: Circle())
             VStack(alignment: .leading, spacing: 3) {
-                Text((showUser && !l["uname"].str.isEmpty ? l["uname"].str + " " : "") + info.0).font(.ox(14.5, .medium)).foregroundStyle(C.ink)
+                Text(((showUser && !l["uname"].str.isEmpty ? l["uname"].str + " " : "") + info.0).rtl).font(.ox(14.5, .medium)).foregroundStyle(C.ink)
                 if !l["detail"].str.isEmpty { Text(l["detail"].str).font(.ox(12.5)).foregroundStyle(C.ink2).lineLimit(3) }
-                Text("\u{200F}\(Fmt.ago(l["at"].date))\(l["ip"].str.isEmpty ? "" : " · \(flag(l["country"].str)) \(l["ip"].str)")").font(.ox(11.5)).foregroundStyle(C.mute)
+                Text((Fmt.ago(l["at"].date) + (l["ip"].str.isEmpty ? "" : " · " + flag(l["country"].str) + " " + l["ip"].str)).rtl).font(.ox(11.5)).foregroundStyle(C.mute)
             }
             Spacer(minLength: 0)
         }.padding(.horizontal, 14).padding(.vertical, 10)
