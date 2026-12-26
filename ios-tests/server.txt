@@ -1,4 +1,0 @@
-GET /admin/api/config 401
-GET /admin/api/status 401
-GET /admin/api/config 401
-GET /admin/api/status 401
